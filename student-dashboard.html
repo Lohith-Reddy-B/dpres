@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Dashboard - Progress Tracking">
+    <title>My Progress - DPRES</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>DPRES</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="disaster-types.html">Disaster Types</a></li>
+                <li><a href="learning-modules.html">Learning Modules</a></li>
+                <li><a href="emergency-guidelines.html">Emergency Guidelines</a></li>
+                <li><a href="quizzes.html">Quizzes & Assessments</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-chart-line"></i> My Progress</h1>
+            <p>Track your learning journey and achievements</p>
+        </div>
+    </section>
+
+    <!-- Student Dashboard Section -->
+    <section class="student-dashboard">
+        <div class="container">
+            <!-- Welcome Card -->
+            <div class="welcome-card">
+                <div class="welcome-content">
+                    <h2>Welcome back, <span id="studentName">Student</span>!</h2>
+                    <p>Keep up the momentum and complete more modules to level up!</p>
+                </div>
+            </div>
+
+            <!-- Main Stats Row -->
+            <div class="progress-stats">
+                <div class="main-stat level-stat">
+                    <div class="level-display">
+                        <div class="level-circle">
+                            <span class="level-number" id="currentLevel">1</span>
+                        </div>
+                        <div class="level-info">
+                            <h3>Current Level</h3>
+                            <p><span id="levelTitle">Beginner</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-stat xp-stat">
+                    <h3>XP Progress</h3>
+                    <div class="xp-bar-large-stat">
+                        <div class="xp-progress" id="xpBar" style="width: 0%"></div>
+                    </div>
+                    <div class="xp-info">
+                        <span id="xpText">0 / 100</span>
+                    </div>
+                </div>
+
+                <div class="main-stat streak-stat">
+                    <div class="streak-info">
+                        <div class="streak-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h3 id="currentStreak">0</h3>
+                        <p>Day Streak</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" onclick="openDashboardTab(event, 'overview')">
+                    <i class="fas fa-chart-pie"></i> Overview
+                </button>
+                <button class="tab-btn" onclick="openDashboardTab(event, 'modules')">
+                    <i class="fas fa-book"></i> Completed Modules
+                </button>
+                <button class="tab-btn" onclick="openDashboardTab(event, 'achievements')">
+                    <i class="fas fa-trophy"></i> Achievements
+                </button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div id="overview" class="tab-content active">
+                <div class="overview-grid">
+                    <div class="stat-box">
+                        <div class="stat-box-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4>Modules Completed</h4>
+                        <p class="stat-value" id="completedModulesCount">0</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-box-icon" style="color: #f59e0b;">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4>Quiz Attempts</h4>
+                        <p class="stat-value" id="quizAttempts">0</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-box-icon" style="color: #10b981;">
+                            <i class="fas fa-percent"></i>
+                        </div>
+                        <h4>Average Score</h4>
+                        <p class="stat-value" id="avgScore">0%</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-box-icon" style="color: #ef4444;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>Total Learning Time</h4>
+                        <p class="stat-value" id="learningTime">0 hrs</p>
+                    </div>
+                </div>
+
+                <div class="course-level-progress" id="courseLevelProgress">
+                    <h3><i class="fas fa-layer-group"></i> Course Level Progress</h3>
+                    <div class="course-level-grid" id="courseLevelGrid">
+                        <!-- Level progress cards will be populated here -->
+                    </div>
+                </div>
+
+                <div class="level-detail-drawer hidden" id="levelDetailDrawer">
+                    <div class="level-detail-header">
+                        <h4 id="levelDetailTitle">Level Details</h4>
+                        <button type="button" class="level-detail-close" onclick="closeLevelDetail()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="level-detail-content" id="levelDetailContent"></div>
+                </div>
+            </div>
+
+            <div id="modules" class="tab-content">
+                <h3>Modules You've Completed</h3>
+                <div class="completed-modules-list" id="completedModulesList">
+                    <p class="empty-text">No modules completed yet. Start learning now!</p>
+                </div>
+            </div>
+
+            <div id="achievements" class="tab-content">
+                <h3>Your Achievements</h3>
+                <div class="achievements-grid" id="achievementsGrid">
+                    <!-- Achievements will be populated here -->
+                </div>
+
+                <div class="certificate-section hidden" id="certificateSection">
+                    <div class="certificate-card">
+                        <div class="certificate-head">
+                            <i class="fas fa-certificate"></i>
+                            <h4>Completion Certificate Unlocked</h4>
+                        </div>
+                        <p class="certificate-congrats">Congratulations <strong id="certificateStudentName">Student</strong>! You have successfully completed all DPRES levels.</p>
+                        <p class="certificate-meta">Issued on <span id="certificateIssuedDate">-</span></p>
+                        <p class="certificate-meta">Certificate ID: <strong id="certificateIdText">-</strong></p>
+                        <p class="certificate-meta">Verification Code: <strong id="certificateCodeText">-</strong></p>
+                        <div class="certificate-actions">
+                            <button type="button" class="btn btn-primary" onclick="downloadCertificate()"><i class="fas fa-download"></i> Download Certificate</button>
+                            <button type="button" class="btn btn-secondary" onclick="printCertificate()"><i class="fas fa-print"></i> Print Certificate</button>
+                            <button type="button" class="btn btn-tertiary" onclick="copyCertificateCode()"><i class="fas fa-copy"></i> Copy Verification Code</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommended Next Steps -->
+            <div class="next-steps-card">
+                <h3><i class="fas fa-lightbulb"></i> Recommended Next Steps</h3>
+                <ul class="next-steps-list">
+                    <li><a href="learning-modules.html">Continue with Learning Modules</a></li>
+                    <li><a href="disaster-types.html">Explore Disaster Types</a></li>
+                    <li><a href="quizzes.html">Take a Quiz Assessment</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-shield-alt"></i> DPRES</h3>
+                    <p>Disaster Preparedness and Response Education System</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="learning-modules.html">Learning Modules</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@dpres.edu</li>
+                        <li><i class="fas fa-phone"></i> +1 (800) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Education Center, City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DPRES - Disaster Preparedness and Response Education System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        const COURSE_LEVEL_TRACKS = {
+            1: {
+                title: 'Level 1 - Foundation',
+                modules: ['Level 1 Reading Brief', 'Video Lesson: Emergency Planning Basics']
+            },
+            2: {
+                title: 'Level 2 - Applied Safety',
+                modules: ['Level 2 Reading Brief', 'Video Lesson: Evacuation Command Drill']
+            },
+            3: {
+                title: 'Level 3 - Response Specialist',
+                modules: ['Level 3 Reading Brief', 'Video Lesson: First Aid Rapid Actions']
+            },
+            4: {
+                title: 'Level 4 - Crisis Communication Leader',
+                modules: ['Crisis Communication Matrix', 'Video Lesson: Crisis Communication Protocols']
+            },
+            5: {
+                title: 'Level 5 - Incident Command Operator',
+                modules: ['Incident Command Playbook', 'Video Lesson: Incident Command Simulation']
+            },
+            6: {
+                title: 'Level 6 - Multi-Hazard Response Lead',
+                modules: ['Multi-Hazard Integration', 'Video Lesson: Multi-Hazard Strategy']
+            }
+        };
+
+        let dashboardProgressCache = null;
+
+        // Initialize student dashboard on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            initFirebaseAuth();
+            checkAuth();
+            
+            // Verify student access
+            const user = getCurrentUser();
+            if (!user.isAuthenticated || user.userRole !== 'student') {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Add navbar info
+            addUserInfoToNavbar();
+
+            // Close the level details drawer on outside click or Escape key.
+            document.addEventListener('click', handleLevelDrawerOutsideClick);
+            document.addEventListener('keydown', handleLevelDrawerEscape);
+            
+            // Load student data
+            loadStudentDashboard();
+        });
+
+        function loadStudentDashboard() {
+            const user = getCurrentUser();
+            const progress = getStudentProgress(user.username);
+            
+            if (!progress) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            dashboardProgressCache = progress;
+
+            // Update stats
+            const levelTitles = ['Beginner', 'Novice', 'Intermediate', 'Advanced', 'Expert', 'Master'];
+            const levelIndex = Math.min(progress.level - 1, levelTitles.length - 1);
+            const userRecord = typeof getUserRecordByEmail === 'function' ? getUserRecordByEmail(user.username) : null;
+            const displayName = (userRecord && userRecord.name) || user.username.split('@')[0] || 'Student';
+
+            document.getElementById('studentName').textContent = displayName;
+            document.getElementById('currentLevel').textContent = progress.level;
+            document.getElementById('levelTitle').textContent = levelTitles[levelIndex];
+            document.getElementById('currentStreak').textContent = progress.currentStreak;
+            
+            const xpPercentage = (progress.xp / progress.xpToNextLevel * 100).toFixed(0);
+            document.getElementById('xpBar').style.width = xpPercentage + '%';
+            document.getElementById('xpText').textContent = `${progress.xp} / ${progress.xpToNextLevel}`;
+            
+            document.getElementById('completedModulesCount').textContent = progress.completedModules.length;
+            document.getElementById('quizAttempts').textContent = progress.totalQuizzesAttempted;
+            document.getElementById('avgScore').textContent = progress.averageScore.toFixed(1) + '%';
+            
+            // Display completed modules
+            const modulesList = document.getElementById('completedModulesList');
+            if (progress.completedModules.length > 0) {
+                modulesList.innerHTML = progress.completedModules.map(module => `
+                    <div class="module-completion-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>${module}</span>
+                    </div>
+                `).join('');
+            }
+
+            // Display achievements
+            displayAchievements(progress);
+            renderCourseLevelProgress(progress);
+            renderCompletionCertificate(progress, displayName, user.username);
+        }
+
+        function renderCompletionCertificate(progress, studentName, email) {
+            const section = document.getElementById('certificateSection');
+            if (!section) return;
+
+            const maxLevel = Object.keys(COURSE_LEVEL_TRACKS).length;
+            const certState = (typeof ensureCompletionCertificate === 'function')
+                ? ensureCompletionCertificate(email, maxLevel)
+                : null;
+            const resolvedProgress = (certState && certState.progress) || progress;
+
+            const allLevelsCleared = (typeof hasClearedAllLevels === 'function')
+                ? hasClearedAllLevels(resolvedProgress, maxLevel)
+                : Array.from({ length: maxLevel }, (_, idx) => idx + 1).every((level) => {
+                    return Array.isArray(resolvedProgress.clearedLevels) && resolvedProgress.clearedLevels.includes(level);
+                });
+
+            if (!allLevelsCleared || !resolvedProgress.certificateId) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            const issuedAt = resolvedProgress.certificateIssuedAt || new Date().toISOString();
+            const issuedDate = new Date(issuedAt).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            document.getElementById('certificateStudentName').textContent = studentName;
+            document.getElementById('certificateIssuedDate').textContent = issuedDate;
+            document.getElementById('certificateIdText').textContent = resolvedProgress.certificateId || '-';
+            document.getElementById('certificateCodeText').textContent = resolvedProgress.certificateCode || '-';
+            section.classList.remove('hidden');
+        }
+
+        function buildCertificateHtml(studentName, issuedDate, certificateId, certificateCode) {
+            return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DPRES Certificate</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f1f5f9;padding:28px}
+.certificate{max-width:920px;margin:0 auto;background:#fff;border:8px solid #1d4ed8;border-radius:18px;padding:40px;text-align:center;box-shadow:0 12px 30px rgba(15,23,42,.14)}
+.title{font-size:42px;font-weight:700;color:#1e3a8a;margin-bottom:10px}
+.subtitle{font-size:17px;color:#334155;margin-bottom:26px}
+.name{display:inline-block;border-bottom:3px solid #bfdbfe;padding:6px 16px 12px;font-size:44px;font-weight:700;color:#0f172a;margin:18px 0 12px}
+.desc{font-size:18px;line-height:1.7;color:#334155;max-width:760px;margin:0 auto}
+.footer{display:flex;justify-content:space-between;gap:16px;margin-top:34px;font-size:15px;color:#334155}
+.brand{margin-top:28px;font-size:20px;font-weight:700;color:#1d4ed8}
+</style>
+</head>
+<body>
+<div class="certificate">
+  <div class="title">Certificate of Completion</div>
+  <div class="subtitle">Disaster Preparedness and Response Education System</div>
+  <p class="desc">This certifies that</p>
+  <div class="name">${studentName}</div>
+  <p class="desc">has successfully completed all DPRES learning levels and assessments. Congratulations on demonstrating excellent preparedness and response competency.</p>
+    <p class="desc"><strong>Certificate ID:</strong> ${certificateId}</p>
+    <p class="desc"><strong>Verification Code:</strong> ${certificateCode}</p>
+  <div class="footer">
+    <div><strong>Issued On:</strong><br>${issuedDate}</div>
+    <div><strong>Authorized By:</strong><br>DPRES Academic Council</div>
+  </div>
+  <div class="brand">DPRES</div>
+</div>
+</body>
+</html>`;
+        }
+
+        function downloadCertificate() {
+            const studentName = document.getElementById('certificateStudentName').textContent || 'Student';
+            const issuedDate = document.getElementById('certificateIssuedDate').textContent || new Date().toLocaleDateString();
+            const certificateId = document.getElementById('certificateIdText').textContent || 'DPRES-UNASSIGNED';
+            const certificateCode = document.getElementById('certificateCodeText').textContent || 'VERIFY-UNSET';
+            const safeName = studentName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+            if (window.jspdf && window.jspdf.jsPDF) {
+                const doc = buildCertificatePdfDocument(studentName, issuedDate, certificateId, certificateCode);
+                doc.save(`dpres-certificate-${safeName || 'student'}.pdf`);
+                return;
+            }
+
+            const html = buildCertificateHtml(studentName, issuedDate, certificateId, certificateCode);
+            const blob = new Blob([html], { type: 'text/html' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `dpres-certificate-${safeName || 'student'}.html`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(link.href);
+        }
+
+        function printCertificate() {
+            const studentName = document.getElementById('certificateStudentName').textContent || 'Student';
+            const issuedDate = document.getElementById('certificateIssuedDate').textContent || new Date().toLocaleDateString();
+            const certificateId = document.getElementById('certificateIdText').textContent || 'DPRES-UNASSIGNED';
+            const certificateCode = document.getElementById('certificateCodeText').textContent || 'VERIFY-UNSET';
+
+            if (window.jspdf && window.jspdf.jsPDF) {
+                const doc = buildCertificatePdfDocument(studentName, issuedDate, certificateId, certificateCode);
+                const pdfUrl = doc.output('bloburl');
+                const printWindow = window.open(pdfUrl, '_blank');
+                if (printWindow) {
+                    setTimeout(() => {
+                        printWindow.focus();
+                        printWindow.print();
+                    }, 500);
+                }
+                return;
+            }
+
+            const printWindow = window.open('', '_blank');
+            if (!printWindow) return;
+            printWindow.document.open();
+            printWindow.document.write(buildCertificateHtml(studentName, issuedDate, certificateId, certificateCode));
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+        }
+
+        async function copyCertificateCode() {
+            const code = document.getElementById('certificateCodeText').textContent || '';
+            if (!code || code === '-') {
+                alert('Verification code is not available yet.');
+                return;
+            }
+
+            try {
+                await navigator.clipboard.writeText(code);
+                alert('Verification code copied to clipboard.');
+            } catch (error) {
+                const tempInput = document.createElement('input');
+                tempInput.value = code;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                tempInput.remove();
+                alert('Verification code copied.');
+            }
+        }
+
+        function buildCertificatePdfDocument(studentName, issuedDate, certificateId, certificateCode) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'landscape',
+                unit: 'pt',
+                format: 'a4'
+            });
+
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+            const margin = 36;
+            const innerX = margin + 12;
+            const innerY = margin + 12;
+            const innerW = pageWidth - (innerX * 2);
+
+            doc.setDrawColor(29, 78, 216);
+            doc.setLineWidth(6);
+            doc.rect(margin, margin, pageWidth - (margin * 2), pageHeight - (margin * 2));
+
+            doc.setDrawColor(191, 219, 254);
+            doc.setLineWidth(1.2);
+            doc.rect(innerX, innerY, innerW, pageHeight - (innerY * 2));
+
+            doc.setTextColor(30, 58, 138);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(38);
+            doc.text('Certificate of Completion', pageWidth / 2, 124, { align: 'center' });
+
+            doc.setTextColor(71, 85, 105);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(16);
+            doc.text('Disaster Preparedness and Response Education System', pageWidth / 2, 154, { align: 'center' });
+
+            doc.setFontSize(18);
+            doc.text('This certifies that', pageWidth / 2, 220, { align: 'center' });
+
+            doc.setTextColor(15, 23, 42);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(40);
+            doc.text(studentName, pageWidth / 2, 278, { align: 'center' });
+
+            doc.setDrawColor(147, 197, 253);
+            doc.setLineWidth(2);
+            doc.line(pageWidth / 2 - 180, 292, pageWidth / 2 + 180, 292);
+
+            doc.setTextColor(51, 65, 85);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(15);
+            const paragraph = 'has successfully completed all DPRES learning levels and assessments. Congratulations on demonstrating excellent preparedness and response competency.';
+            const wrapped = doc.splitTextToSize(paragraph, pageWidth - 180);
+            doc.text(wrapped, pageWidth / 2, 340, { align: 'center' });
+
+            doc.setFontSize(12);
+            doc.setTextColor(71, 85, 105);
+            doc.text(`Certificate ID: ${certificateId}`, 100, pageHeight - 130);
+            doc.text(`Verification Code: ${certificateCode}`, 100, pageHeight - 108);
+            doc.text(`Issued On: ${issuedDate}`, 100, pageHeight - 86);
+            doc.text('Authorized By: DPRES Academic Council', pageWidth - 290, pageHeight - 86);
+
+            doc.setTextColor(29, 78, 216);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(22);
+            doc.text('DPRES', pageWidth / 2, pageHeight - 56, { align: 'center' });
+
+            return doc;
+        }
+
+        function renderCourseLevelProgress(progress) {
+            const courseLevelGrid = document.getElementById('courseLevelGrid');
+            if (!courseLevelGrid) return;
+
+            const unlockedLevel = progress.unlockedLevel || 1;
+            const clearedLevels = Array.isArray(progress.clearedLevels) ? progress.clearedLevels : [];
+            const badgeList = Array.isArray(progress.earnedBadges) ? progress.earnedBadges : [];
+            const quizScores = progress.levelQuizScores || {};
+
+            courseLevelGrid.innerHTML = Object.keys(COURSE_LEVEL_TRACKS).map((levelKey) => {
+                const level = parseInt(levelKey, 10);
+                const track = COURSE_LEVEL_TRACKS[level];
+                const completedCount = track.modules.filter((module) => progress.completedModules.includes(module)).length;
+                const modulePercent = Math.round((completedCount / track.modules.length) * 100);
+                const isUnlocked = level <= unlockedLevel;
+                const isCleared = clearedLevels.includes(level);
+                const quizScore = quizScores[level];
+                const badge = badgeList.find((item) => item.level === level);
+
+                let quizState = 'Locked';
+                if (isCleared) {
+                    quizState = `Passed (${quizScore || 70}%)`;
+                } else if (isUnlocked && completedCount === track.modules.length) {
+                    quizState = 'Ready to attempt';
+                } else if (isUnlocked) {
+                    quizState = 'Complete modules first';
+                }
+
+                return `
+                    <article class="level-progress-card ${isUnlocked ? '' : 'locked'} ${isCleared ? 'cleared' : ''}">
+                        <header class="level-progress-head">
+                            <h4>${track.title}</h4>
+                            <span class="level-state ${isCleared ? 'done' : (isUnlocked ? 'active' : 'locked')}">
+                                ${isCleared ? 'Cleared' : (isUnlocked ? 'In Progress' : 'Locked')}
+                            </span>
+                        </header>
+
+                        <div class="level-progress-metric">
+                            <div class="metric-label-row">
+                                <span>Modules</span>
+                                <strong>${completedCount}/${track.modules.length}</strong>
+                            </div>
+                            <div class="metric-progress">
+                                <div class="metric-fill" style="width:${modulePercent}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="level-progress-info">
+                            <p><strong>Quiz:</strong> ${quizState}</p>
+                            <p><strong>Badge:</strong> ${badge ? badge.title : 'Not earned yet'}</p>
+                        </div>
+
+                        <div class="level-progress-actions">
+                            <a class="btn btn-secondary" href="learning-modules.html">Continue Modules</a>
+                            <a class="btn btn-primary ${isUnlocked ? '' : 'disabled'}" href="${isUnlocked ? `quizzes.html?level=${level}` : '#'}">Take Quiz</a>
+                            <button type="button" class="btn btn-tertiary" onclick="openLevelDetail(${level})">View Level Details</button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function openLevelDetail(level) {
+            if (!dashboardProgressCache) return;
+
+            const track = COURSE_LEVEL_TRACKS[level];
+            if (!track) return;
+
+            const drawer = document.getElementById('levelDetailDrawer');
+            const title = document.getElementById('levelDetailTitle');
+            const content = document.getElementById('levelDetailContent');
+            if (!drawer || !title || !content) return;
+
+            const progress = dashboardProgressCache;
+            const completedModules = Array.isArray(progress.completedModules) ? progress.completedModules : [];
+            const clearedLevels = Array.isArray(progress.clearedLevels) ? progress.clearedLevels : [];
+            const score = (progress.levelQuizScores && progress.levelQuizScores[level]) || null;
+            const badge = (Array.isArray(progress.earnedBadges) ? progress.earnedBadges : []).find((item) => item.level === level);
+            const unlocked = (progress.unlockedLevel || 1) >= level;
+            const completedCount = track.modules.filter((m) => completedModules.includes(m)).length;
+            const nextAction = getLevelNextAction({
+                level,
+                track,
+                completedModules,
+                completedCount,
+                unlocked,
+                clearedLevels
+            });
+
+            title.textContent = `${track.title} Details`;
+            content.innerHTML = `
+                <div class="level-detail-summary">
+                    <p><strong>Modules Completed:</strong> ${completedCount}/${track.modules.length}</p>
+                    <p><strong>Quiz Status:</strong> ${clearedLevels.includes(level) ? `Passed (${score || 70}%)` : (unlocked ? 'Pending' : 'Locked')}</p>
+                    <p><strong>Badge:</strong> ${badge ? badge.title : 'Not earned yet'}</p>
+                </div>
+                <p class="level-next-action"><strong>Next Action:</strong> ${nextAction}</p>
+                <ul class="level-detail-list">
+                    ${track.modules.map((moduleName) => `
+                        <li class="${completedModules.includes(moduleName) ? 'done' : ''}">
+                            <i class="fas ${completedModules.includes(moduleName) ? 'fa-check-circle' : 'fa-circle'}"></i>
+                            <span>${moduleName}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+                <div class="level-detail-actions">
+                    <a class="btn btn-secondary" href="learning-modules.html">Continue Modules</a>
+                    <a class="btn btn-primary ${(unlocked ? '' : 'disabled')}" href="${unlocked ? `quizzes.html?level=${level}` : '#'}">Take Level Quiz</a>
+                </div>
+            `;
+
+            drawer.classList.remove('hidden');
+            drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function getLevelNextAction({ level, track, completedModules, completedCount, unlocked, clearedLevels }) {
+            if (!unlocked) {
+                return 'Clear the previous level quiz to unlock this level.';
+            }
+
+            if (clearedLevels.includes(level)) {
+                if (level < Object.keys(COURSE_LEVEL_TRACKS).length) {
+                    return 'Start the next level modules to keep your streak going.';
+                }
+                return 'All levels cleared. Revisit any module for revision and maintain your score.';
+            }
+
+            if (completedCount < track.modules.length) {
+                const firstPending = track.modules.find((moduleName) => !completedModules.includes(moduleName));
+                return `Complete ${firstPending} before attempting the level quiz.`;
+            }
+
+            return 'Attempt the level quiz and score at least 70% to unlock the next level and badge.';
+        }
+
+        function handleLevelDrawerOutsideClick(event) {
+            const drawer = document.getElementById('levelDetailDrawer');
+            if (!drawer || drawer.classList.contains('hidden')) return;
+
+            const clickedInsideDrawer = drawer.contains(event.target);
+            const clickedOpenButton = !!event.target.closest('.btn-tertiary');
+            if (!clickedInsideDrawer && !clickedOpenButton) {
+                closeLevelDetail();
+            }
+        }
+
+        function handleLevelDrawerEscape(event) {
+            if (event.key === 'Escape') {
+                closeLevelDetail();
+            }
+        }
+
+        function closeLevelDetail() {
+            const drawer = document.getElementById('levelDetailDrawer');
+            if (drawer) {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        function displayAchievements(progress) {
+            const achievementsGrid = document.getElementById('achievementsGrid');
+            const achievements = [];
+
+            // Level achievements
+            if (progress.level >= 2) achievements.push({
+                icon: 'fas fa-star',
+                title: 'Level 2 Reached',
+                desc: 'Reached Level 2',
+                color: '#3b82f6'
+            });
+            if (progress.level >= 5) achievements.push({
+                icon: 'fas fa-crown',
+                title: 'Level 5 Master',
+                desc: 'Reached Level 5',
+                color: '#f59e0b'
+            });
+
+            // Module achievements
+            if (progress.completedModules.length >= 1) achievements.push({
+                icon: 'fas fa-book',
+                title: 'First Module',
+                desc: 'Completed your first module',
+                color: '#10b981'
+            });
+            if (progress.completedModules.length >= 5) achievements.push({
+                icon: 'fas fa-graduation-cap',
+                title: 'Course Enthusiast',
+                desc: 'Completed 5 modules',
+                color: '#8b5cf6'
+            });
+
+            // Streak achievements
+            if (progress.currentStreak >= 7) achievements.push({
+                icon: 'fas fa-fire',
+                title: '7 Day Streak',
+                desc: 'Maintained a 7-day streak',
+                color: '#ef4444'
+            });
+
+            // Quiz achievements
+            if (progress.totalQuizzesAttempted >= 1) achievements.push({
+                icon: 'fas fa-check-double',
+                title: 'Quiz Taker',
+                desc: 'Completed your first quiz',
+                color: '#06b6d4'
+            });
+            if (progress.averageScore >= 80) achievements.push({
+                icon: 'fas fa-medal',
+                title: 'High Scorer',
+                desc: 'Maintained 80%+ average score',
+                color: '#ec4899'
+            });
+
+            // Course level badge achievements (awarded after passing each level quiz)
+            if (Array.isArray(progress.earnedBadges)) {
+                progress.earnedBadges.forEach((badge) => {
+                    achievements.push({
+                        icon: `fas ${badge.icon || 'fa-certificate'}`,
+                        title: badge.title || `Level ${badge.level} Badge`,
+                        desc: `Unlocked by passing Level ${badge.level} quiz`,
+                        color: '#1d4ed8'
+                    });
+                });
+            }
+
+            if (achievements.length === 0) {
+                achievementsGrid.innerHTML = '<p class="empty-text">Keep learning to unlock achievements!</p>';
+            } else {
+                achievementsGrid.innerHTML = achievements.map(achievement => `
+                    <div class="achievement-badge" style="border-color: ${achievement.color}">
+                        <div class="achievement-icon" style="color: ${achievement.color}">
+                            <i class="${achievement.icon}"></i>
+                        </div>
+                        <h4>${achievement.title}</h4>
+                        <p>${achievement.desc}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openDashboardTab(evt, tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(tab => tab.classList.remove('active'));
+
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

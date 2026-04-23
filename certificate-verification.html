@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Certificate Verification - DPRES">
+    <title>Certificate Verification - DPRES</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>DPRES</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                <li><a href="certificate-verification.html" class="active">Verify Certificate</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-certificate"></i> Certificate Verification</h1>
+            <p>Validate student certificates using certificate ID and verification code</p>
+        </div>
+    </section>
+
+    <section class="admin-dashboard">
+        <div class="container">
+            <div class="verification-card">
+                <h3><i class="fas fa-shield-check"></i> Verify Certificate</h3>
+                <form class="verification-form" onsubmit="handleVerifyCertificate(event)">
+                    <div class="form-group">
+                        <label for="verifyCertificateId">Certificate ID</label>
+                        <input type="text" id="verifyCertificateId" placeholder="DPRES-YYYYMMDD-XXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="verifyCode">Verification Code</label>
+                        <input type="text" id="verifyCode" placeholder="VERIFY-XXXX-XXXX" required>
+                    </div>
+                    <div class="verification-actions">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Verify</button>
+                        <button type="button" class="btn btn-secondary" onclick="clearVerificationResult()"><i class="fas fa-eraser"></i> Clear</button>
+                    </div>
+                </form>
+
+                <div id="verificationResult" class="verification-result hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-shield-alt"></i> DPRES</h3>
+                    <p>Disaster Preparedness and Response Education System</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                        <li><a href="certificate-verification.html">Verify Certificate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@dpres.edu</li>
+                        <li><i class="fas fa-phone"></i> +1 (800) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Education Center, City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DPRES - Disaster Preparedness and Response Education System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initFirebaseAuth();
+            checkAuth();
+
+            const user = getCurrentUser();
+            if (!user.isAuthenticated || user.userRole !== 'admin') {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            addUserInfoToNavbar();
+        });
+
+        function handleVerifyCertificate(event) {
+            event.preventDefault();
+            const certificateId = (document.getElementById('verifyCertificateId').value || '').trim().toUpperCase();
+            const verificationCode = (document.getElementById('verifyCode').value || '').trim().toUpperCase();
+            const resultEl = document.getElementById('verificationResult');
+
+            const result = typeof verifyCertificateRecord === 'function'
+                ? verifyCertificateRecord(certificateId, verificationCode)
+                : { ok: false, message: 'Verification service unavailable.' };
+
+            if (!result.ok) {
+                resultEl.className = 'verification-result verification-fail';
+                resultEl.innerHTML = `<h4><i class="fas fa-times-circle"></i> Verification Failed</h4><p>${result.message}</p>`;
+                return;
+            }
+
+            const payload = result.data;
+            const issuedDate = payload.issuedAt
+                ? new Date(payload.issuedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+                : '-';
+
+            resultEl.className = 'verification-result verification-success';
+            resultEl.innerHTML = `
+                <h4><i class="fas fa-check-circle"></i> Certificate Verified</h4>
+                <div class="verification-grid">
+                    <div><strong>Student:</strong> ${payload.studentName}</div>
+                    <div><strong>Email:</strong> ${payload.email}</div>
+                    <div><strong>Certificate ID:</strong> ${payload.certificateId}</div>
+                    <div><strong>Verification Code:</strong> ${payload.certificateCode}</div>
+                    <div><strong>Issued Date:</strong> ${issuedDate}</div>
+                    <div><strong>Current Level:</strong> ${payload.level}</div>
+                </div>
+            `;
+        }
+
+        function clearVerificationResult() {
+            document.getElementById('verifyCertificateId').value = '';
+            document.getElementById('verifyCode').value = '';
+            const resultEl = document.getElementById('verificationResult');
+            resultEl.className = 'verification-result hidden';
+            resultEl.innerHTML = '';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to Disaster Preparedness Education System">
+    <title>Login - DPRES</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-body">
+    <!-- Login Container -->
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-shield-alt"></i>
+                <h1>DPRES</h1>
+                <p>Secure Access Portal for Disaster Preparedness Platform</p>
+                <div class="portal-status-row">
+                    <span class="status-label">System Status:</span>
+                    <span id="systemStatus" class="status-badge online">Online</span>
+                </div>
+            </div>
+
+            <!-- Emergency Access Banner -->
+            <div class="emergency-banner">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="emergency-text">
+                    <strong>In an Emergency?</strong>
+                    <p>Access critical guidelines immediately without login</p>
+                </div>
+                <button class="btn-emergency" onclick="emergencyAccess()">
+                    <i class="fas fa-bolt"></i> Emergency Access
+                </button>
+            </div>
+
+            <div id="rememberedAccountCard" class="remembered-account hidden">
+                <div class="remembered-account-info">
+                    <span class="remembered-label">Last used account</span>
+                    <strong id="rememberedEmailText">-</strong>
+                </div>
+                <div class="remembered-actions">
+                    <button type="button" class="remembered-btn" onclick="useRememberedEmail()">Use</button>
+                    <button type="button" class="remembered-btn ghost" onclick="clearRememberedEmail()">Forget</button>
+                </div>
+            </div>
+
+            <!-- Login Form -->
+            <form class="login-form" id="loginForm" onsubmit="handleLogin(event)">
+                <h2>Login to Continue</h2>
+
+                <div class="role-selector">
+                    <label><i class="fas fa-user-graduate"></i> Login As:</label>
+                    <div class="role-options">
+                        <label class="role-option">
+                            <input type="radio" name="userRole" value="student" checked>
+                            <span class="role-title">Student</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="userRole" value="admin">
+                            <span class="role-title">Admin</span>
+                        </label>
+                    </div>
+                    <p id="roleHintText" class="role-hint-text">Student mode: you can login or create a new student account.</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> Email
+                    </label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    <span class="validation-indicator" id="emailValidationIndicator"><i class="fas fa-circle"></i></span>
+                </div>
+
+                <div class="form-group has-toggle">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                    <span class="validation-indicator" id="passwordValidationIndicator"><i class="fas fa-circle"></i></span>
+                    <span class="toggle-password" onclick="togglePassword()">
+                        <i class="fas fa-eye" id="toggleIcon"></i>
+                    </span>
+                    <small id="capsLockHint" class="caps-lock-hint" style="display: none;">Caps Lock is ON</small>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password" onclick="handleForgotPassword(); return false;">Forgot password?</a>
+                </div>
+
+                <div class="error-message" id="errorMessage"></div>
+
+                <button type="submit" class="btn btn-primary btn-login" id="loginSubmitBtn">
+                    <span class="btn-spinner" aria-hidden="true"></span>
+                    <span class="btn-text"><i class="fas fa-sign-in-alt"></i> Login</span>
+                </button>
+
+                <div class="login-footer" id="studentSignupFooter">
+                    <p>New student? <a href="#" id="createStudentAccountLink" onclick="showSignUpForm(); return false;">Create student account</a></p>
+                </div>
+            </form>
+
+            <!-- Sign Up Form (Student Only) -->
+            <form class="login-form" id="signUpForm" onsubmit="handleSignUp(event)" style="display: none;">
+                <h2>Create Student Account</h2>
+                <p class="signup-note">Admin registration is restricted. This form is for student accounts only.</p>
+
+                <div class="form-group">
+                    <label for="signupName">
+                        <i class="fas fa-user"></i> Full Name
+                    </label>
+                    <input type="text" id="signupName" name="signupName" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">
+                        <i class="fas fa-envelope"></i> Email
+                    </label>
+                    <input type="email" id="signupEmail" name="signupEmail" required placeholder="Enter your email">
+                    <span class="validation-indicator" id="signupEmailValidationIndicator"><i class="fas fa-circle"></i></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input type="password" id="signupPassword" name="signupPassword" required minlength="6" placeholder="Create a password (min 6 chars)">
+                    <span class="validation-indicator" id="signupPasswordValidationIndicator"><i class="fas fa-circle"></i></span>
+                    <div class="password-strength" id="passwordStrengthMeter">
+                        <div class="password-strength-bar" id="passwordStrengthBar"></div>
+                        <span class="password-strength-text" id="passwordStrengthText">Strength: -</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        <i class="fas fa-lock"></i> Confirm Password
+                    </label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6" placeholder="Confirm your password">
+                    <span class="validation-indicator" id="confirmPasswordValidationIndicator"><i class="fas fa-circle"></i></span>
+                </div>
+
+                <div class="error-message" id="signUpMessage"></div>
+
+                <button type="submit" class="btn btn-primary btn-login" id="signUpSubmitBtn">
+                    <span class="btn-spinner" aria-hidden="true"></span>
+                    <span class="btn-text"><i class="fas fa-user-plus"></i> Create Student Account</span>
+                </button>
+
+                <div class="login-footer">
+                    <p>Already have an account? <a href="#" onclick="showLoginForm(); return false;">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

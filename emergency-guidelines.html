@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Emergency response guidelines and protocols">
+    <title>Emergency Guidelines - DPRES</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>DPRES</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="disaster-types.html">Disaster Types</a></li>
+                <li><a href="learning-modules.html">Learning Modules</a></li>
+                <li><a href="emergency-guidelines.html" class="active">Emergency Guidelines</a></li>
+                <li><a href="quizzes.html">Quizzes & Assessments</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header emergency-header">
+        <div class="container">
+            <h1>Emergency Response Guidelines</h1>
+            <p>Quick reference for disaster response protocols</p>
+        </div>
+    </section>
+
+    <!-- Emergency Contacts Section -->
+    <section class="emergency-numbers">
+        <div class="container">
+            <h2>Emergency Contact Numbers</h2>
+            <div class="numbers-grid">
+                <div class="number-card urgent">
+                    <i class="fas fa-phone-volume"></i>
+                    <h3>All Emergency</h3>
+                    <p class="number">112</p>
+                    <span class="desc">Universal Emergency Number</span>
+                </div>
+                <div class="number-card urgent">
+                    <i class="fas fa-ambulance"></i>
+                    <h3>Ambulance</h3>
+                    <p class="number">102 / 108</p>
+                    <span class="desc">Medical Emergency</span>
+                </div>
+                <div class="number-card fire">
+                    <i class="fas fa-fire-extinguisher"></i>
+                    <h3>Fire Department</h3>
+                    <p class="number">101</p>
+                    <span class="desc">Fire Emergency</span>
+                </div>
+                <div class="number-card police">
+                    <i class="fas fa-user-shield"></i>
+                    <h3>Police</h3>
+                    <p class="number">100</p>
+                    <span class="desc">Security Emergency</span>
+                </div>
+                <div class="number-card disaster">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Disaster Mgmt</h3>
+                    <p class="number">1078</p>
+                    <span class="desc">Disaster Helpline</span>
+                </div>
+                <div class="number-card info">
+                    <i class="fas fa-hospital"></i>
+                    <h3>Women/Child</h3>
+                    <p class="number">1091 / 1098</p>
+                    <span class="desc">Women & Child Helpline</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guidelines Content -->
+    <section class="guidelines-content">
+        <div class="container">
+            <div class="guidelines-selector">
+                <h2>Select Disaster Type for Guidelines</h2>
+                <div class="selector-grid">
+                    <button class="selector-btn active" onclick="showGuideline('earthquake')">
+                        <i class="fas fa-house-damage"></i>
+                        <span>Earthquake</span>
+                    </button>
+                    <button class="selector-btn" onclick="showGuideline('flood')">
+                        <i class="fas fa-water"></i>
+                        <span>Flood</span>
+                    </button>
+                    <button class="selector-btn" onclick="showGuideline('fire')">
+                        <i class="fas fa-fire"></i>
+                        <span>Fire</span>
+                    </button>
+                    <button class="selector-btn" onclick="showGuideline('cyclone')">
+                        <i class="fas fa-wind"></i>
+                        <span>Cyclone</span>
+                    </button>
+                    <button class="selector-btn" onclick="showGuideline('pandemic')">
+                        <i class="fas fa-virus"></i>
+                        <span>Pandemic</span>
+                    </button>
+                    <button class="selector-btn" onclick="showGuideline('general')">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>General</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Earthquake Guidelines -->
+            <div id="earthquake" class="guideline-content active">
+                <h2><i class="fas fa-house-damage"></i> Earthquake Response Guidelines</h2>
+                
+                <div class="phase-section">
+                    <div class="phase-header before">
+                        <i class="fas fa-clock"></i>
+                        <h3>Before an Earthquake</h3>
+                    </div>
+                    <div class="steps-list">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Secure Your Space</h4>
+                                <p>Secure heavy items like bookcases, cabinets, and water heaters to walls</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Prepare Emergency Kit</h4>
+                                <p>Keep emergency supplies, water, food, and first aid kit accessible</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Practice Drills</h4>
+                                <p>Regularly practice "Drop, Cover, and Hold On" technique</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase-section">
+                    <div class="phase-header during">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h3>During an Earthquake</h3>
+                    </div>
+                    <div class="alert-box critical">
+                        <i class="fas fa-bolt"></i>
+                        <strong>DROP, COVER, and HOLD ON!</strong>
+                    </div>
+                    <div class="steps-list">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>If Indoors</h4>
+                                <ul>
+                                    <li>Drop to hands and knees</li>
+                                    <li>Take cover under sturdy desk or table</li>
+                                    <li>Hold on and protect head and neck</li>
+                                    <li>Stay away from windows and heavy objects</li>
+                                    <li>Don't use elevators</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>If Outdoors</h4>
+                                <ul>
+                                    <li>Move to open area away from buildings</li>
+                                    <li>Stay away from power lines and trees</li>
+                                    <li>Drop to ground and stay there</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>If in Vehicle</h4>
+                                <ul>
+                                    <li>Pull over to safe location</li>
+                                    <li>Stay inside with seatbelt fastened</li>
+                                    <li>Avoid bridges, overpasses, and power lines</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase-section">
+                    <div class="phase-header after">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>After an Earthquake</h3>
+                    </div>
+                    <div class="steps-list">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Check for Injuries</h4>
+                                <p>Provide first aid to injured persons. Don't move seriously injured people unless in danger</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Be Prepared for Aftershocks</h4>
+                                <p>Expect aftershocks. Drop, Cover, and Hold On during each one</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Check for Hazards</h4>
+                                <p>Check for gas leaks, damaged electrical wiring, and structural damage</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h4>Evacuate if Necessary</h4>
+                                <p>If building is damaged, evacuate and don't return until declared safe</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flood Guidelines -->
+            <div id="flood" class="guideline-content">
+                <h2><i class="fas fa-water"></i> Flood Response Guidelines</h2>
+                
+                <div class="phase-section">
+                    <div class="phase-header before">
+                        <i class="fas fa-clock"></i>
+                        <h3>Before a Flood</h3>
+                    </div>
+                    <div class="steps-list">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Know Your Risk</h4>
+                                <p>Know if you live in a flood-prone area and understand evacuation routes</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Prepare Emergency Kit</h4>
+                                <p>Prepare waterproof container with essentials, documents, and emergency supplies</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Create Barriers</h4>
+                                <p>Use sandbags and waterproof materials to protect your property</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase-section">
+                    <div class="phase-header during">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h3>During a Flood</h3>
+                    </div>
+                    <div class="alert-box critical">
+                        <i class="fas fa-ban"></i>
+                        <strong>NEVER walk, swim, or drive through flood waters!</strong>
+                    </div>
+                    <div class="steps-list">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Evacuate Immediately</h4>
+                                <p>If told to evacuate, do so immediately. Don't wait for water to rise</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Move to Higher Ground</h4>
+                                <p>Get to highest level of building or climb to high ground</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Avoid Flood Waters</h4>
+                                <p>Just 6 inches of moving water can knock you down. 12 inches can carry away a vehicle</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase-section">
+                    <div class="phase-header after">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>After a Flood</h3>
+                    </div>
+                    <div class="steps-list">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Wait for All-Clear</h4>
+                                <p>Don't return home until authorities say it's safe</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Avoid Contaminated Water</h4>
+                                <p>Don't use tap water until it's declared safe. Use bottled water</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Document Damage</h4>
+                                <p>Take photos for insurance claims before cleaning up</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fire Guidelines -->
+            <div id="fire" class="guideline-content">
+                <h2><i class="fas fa-fire"></i> Fire Response Guidelines</h2>
+                
+                <div class="phase-section">
+                    <div class="phase-header before">
+                        <i class="fas fa-clock"></i>
+                        <h3>Fire Prevention</h3>
+                    </div>
+                    <div class="steps-list">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Install Smoke Detectors</h4>
+                                <p>Install smoke alarms on every level and test monthly</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Plan Escape Routes</h4>
+                                <p>Plan and practice escape routes with two ways out of every room</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Keep Fire Extinguishers</h4>
+                                <p>Keep fire extinguishers accessible and know how to use them</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase-section">
+                    <div class="phase-header during">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h3>During a Fire</h3>
+                    </div>
+                    <div class="alert-box critical">
+                        <i class="fas fa-running"></i>
+                        <strong>GET OUT, STAY OUT, CALL FOR HELP!</strong>
+                    </div>
+                    <div class="steps-list">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Alert Everyone</h4>
+                                <p>Yell "FIRE!" multiple times. Activate fire alarm if available</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Get Out Fast</h4>
+                                <p>Leave immediately. Don't stop for belongings. Use stairs, never elevators</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Stay Low</h4>
+                                <p>Crawl low under smoke. Hot air and smoke rise</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h4>Test Doors</h4>
+                                <p>Feel door with back of hand before opening. If hot, use another exit</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">5</span>
+                            <div class="step-content">
+                                <h4>Call for Help</h4>
+                                <p>Once outside, call 101 from mobile or neighbor's phone</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase-section">
+                    <div class="phase-header after">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>After a Fire</h3>
+                    </div>
+                    <div class="steps-list">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Don't Re-enter</h4>
+                                <p>Never return to building until fire officials say it's safe</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Seek Medical Attention</h4>
+                                <p>Get checked for smoke inhalation and burns</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Contact Insurance</h4>
+                                <p>Notify insurance company and document damage</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cyclone Guidelines -->
+            <div id="cyclone" class="guideline-content">
+                <h2><i class="fas fa-wind"></i> Cyclone Response Guidelines</h2>
+                
+                <div class="phase-section">
+                    <div class="phase-header before">
+                        <i class="fas fa-clock"></i>
+                        <h3>Before a Cyclone</h3>
+                    </div>
+                    <div class="steps-list">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Monitor Weather</h4>
+                                <p>Listen to weather forecasts and follow official warnings</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Secure Property</h4>
+                                <p>Bring in outdoor objects, board up windows, secure doors</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Stock Supplies</h4>
+                                <p>Stock food, water, batteries, and medical supplies for 72 hours</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase-section">
+                    <div class="phase-header during">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h3>During a Cyclone</h3>
+                    </div>
+                    <div class="steps-list">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Stay Indoors</h4>
+                                <p>Stay in strongest part of building, away from windows</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Beware of Eye</h4>
+                                <p>Don't go outside during calm "eye" - winds will resume</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Stay Informed</h4>
+                                <p>Keep battery-powered radio on for updates</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pandemic Guidelines -->
+            <div id="pandemic" class="guideline-content">
+                <h2><i class="fas fa-virus"></i> Pandemic Response Guidelines</h2>
+                
+                <div class="phase-section">
+                    <div class="phase-header before">
+                        <i class="fas fa-clock"></i>
+                        <h3>Prevention Measures</h3>
+                    </div>
+                    <div class="steps-list">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Practice Hand Hygiene</h4>
+                                <p>Wash hands frequently for 20 seconds with soap and water</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Wear Masks</h4>
+                                <p>Wear masks in public spaces as recommended by health authorities</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Social Distancing</h4>
+                                <p>Maintain physical distance from others (6 feet/2 meters)</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h4>Get Vaccinated</h4>
+                                <p>Take vaccines as recommended by health authorities</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- General Guidelines -->
+            <div id="general" class="guideline-content">
+                <h2><i class="fas fa-clipboard-list"></i> General Emergency Guidelines</h2>
+                
+                <div class="general-tips">
+                    <div class="tip-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Stay Connected</h3>
+                        <p>Keep mobile phone charged. Have backup power bank. Know emergency numbers.</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-broadcast-tower"></i>
+                        <h3>Stay Informed</h3>
+                        <p>Monitor official sources. Follow local emergency management. Avoid rumors.</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Help Others</h3>
+                        <p>Check on neighbors, especially elderly and disabled. Share resources if safe to do so.</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-brain"></i>
+                        <h3>Stay Calm</h3>
+                        <p>Panic causes poor decisions. Think clearly. Follow trained procedures.</p>
+                            </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-shield-alt"></i> DPRES</h3>
+                    <p>Disaster Preparedness and Response Education System for Schools and Colleges</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="disaster-types.html">Disaster Types</a></li>
+                        <li><a href="learning-modules.html">Learning Modules</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="emergency-guidelines.html">Emergency Guidelines</a></li>
+                        <li><a href="quizzes.html">Quizzes</a></li>
+                        <li><a href="#">Download Materials</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@dpres.edu</li>
+                        <li><i class="fas fa-phone"></i> +1 (800) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Education Center, City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DPRES - Disaster Preparedness and Response Education System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

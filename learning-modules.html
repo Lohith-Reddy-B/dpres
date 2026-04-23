@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comprehensive disaster preparedness learning modules">
+    <title>Learning Modules - DPRES</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>DPRES</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="disaster-types.html">Disaster Types</a></li>
+                <li><a href="learning-modules.html" class="active">Learning Modules</a></li>
+                <li><a href="emergency-guidelines.html">Emergency Guidelines</a></li>
+                <li><a href="quizzes.html">Quizzes & Assessments</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Learning Modules</h1>
+            <p>Comprehensive disaster preparedness education</p>
+        </div>
+    </section>
+
+    <!-- Learning Modules Section -->
+    <section class="learning-modules">
+        <div class="container">
+            <div class="module-intro">
+                <p class="lead">Our structured learning academy simulates real disaster operations. Complete modules, finish guided video drills, and progress from Foundation Trainee to Multi-Hazard Response Lead.</p>
+            </div>
+
+            <section class="disaster-track-selector">
+                <div class="disaster-track-header">
+                    <h2><i class="fas fa-map-location-dot"></i> Choose Your Disaster Track</h2>
+                    <p>Select one disaster type to personalize the six-level learning path.</p>
+                </div>
+                <div class="disaster-track-grid">
+                    <button type="button" class="disaster-track-card active" data-track="earthquake" onclick="applyDisasterTrack('earthquake')">
+                        <i class="fas fa-house-crack"></i>
+                        <strong>Earthquake Response</strong>
+                        <span>Protect, evacuate, stabilize, and recover</span>
+                    </button>
+                    <button type="button" class="disaster-track-card" data-track="flood" onclick="applyDisasterTrack('flood')">
+                        <i class="fas fa-water"></i>
+                        <strong>Flood Safety</strong>
+                        <span>Move, signal, rescue, and restore</span>
+                    </button>
+                    <button type="button" class="disaster-track-card" data-track="fire" onclick="applyDisasterTrack('fire')">
+                        <i class="fas fa-fire-flame-curved"></i>
+                        <strong>Fire Readiness</strong>
+                        <span>Detect, escape, contain, and coordinate</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="module-live-board">
+                <div class="live-board-header">
+                    <h2><i class="fas fa-chart-line"></i> Learning Operations Dashboard</h2>
+                    <p>Real-time style academy metrics that mirror daily training operations.</p>
+                </div>
+                <div class="live-kpi-grid">
+                    <div class="live-kpi-card">
+                        <span class="kpi-label">Active Learners</span>
+                        <strong class="kpi-value">1,284</strong>
+                        <span class="kpi-trend up"><i class="fas fa-arrow-up"></i> 8% this week</span>
+                    </div>
+                    <div class="live-kpi-card">
+                        <span class="kpi-label">Videos Completed</span>
+                        <strong class="kpi-value">9,412</strong>
+                        <span class="kpi-trend up"><i class="fas fa-arrow-up"></i> 12% this week</span>
+                    </div>
+                    <div class="live-kpi-card">
+                        <span class="kpi-label">Drill Pass Rate</span>
+                        <strong class="kpi-value">86%</strong>
+                        <span class="kpi-trend steady"><i class="fas fa-wave-square"></i> Stable</span>
+                    </div>
+                    <div class="live-kpi-card">
+                        <span class="kpi-label">Avg. Response Time</span>
+                        <strong class="kpi-value">05:42</strong>
+                        <span class="kpi-trend down"><i class="fas fa-arrow-down"></i> Improved by 34s</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="level-experience-layout">
+                <aside class="level-sidebar" id="levelSidebar">
+                    <div class="level-sidebar-header">
+                        <h3><i class="fas fa-layer-group"></i> Level Roadmap</h3>
+                        <p>Move step-by-step. Open one level at a time.</p>
+                    </div>
+
+                    <div class="sidebar-learning-path" id="learningPathPanel">
+                        <div class="learning-path-header">
+                            <h2><i class="fas fa-route"></i> Student Learning Path</h2>
+                            <p id="trackLabelText">Earthquake Response Track</p>
+                        </div>
+                        <div class="path-student-status" id="pathStudentStatus">
+                            Login as student to view live rank and next badge target.
+                        </div>
+                        <div class="path-current-next" id="pathCurrentNext">Current: Level 1 | Next: Level 2</div>
+                        <div class="path-levels">
+                            <div class="path-level"><span class="level-tag">Level 1</span><i class="fas fa-seedling"></i><strong>Starter Badge</strong></div>
+                            <div class="path-level"><span class="level-tag">Level 2-3</span><i class="fas fa-compass"></i><strong>Preparedness Explorer</strong></div>
+                            <div class="path-level"><span class="level-tag">Level 4-5</span><i class="fas fa-award"></i><strong>Safety Specialist</strong></div>
+                            <div class="path-level"><span class="level-tag">Level 6-7</span><i class="fas fa-shield-heart"></i><strong>Response Leader</strong></div>
+                            <div class="path-level"><span class="level-tag">Level 8+</span><i class="fas fa-crown"></i><strong>Commander Badge</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="level-nav-list" id="levelNavList">
+                        <button class="level-nav-btn active" data-level="1" onclick="selectLearningLevel(1)">
+                            <span>Level 1</span><small>Current</small>
+                        </button>
+                        <button class="level-nav-btn" data-level="2" onclick="selectLearningLevel(2)">
+                            <span>Level 2</span><small>Next</small>
+                        </button>
+                        <button class="level-nav-btn" data-level="3" onclick="selectLearningLevel(3)">
+                            <span>Level 3</span><small>Locked</small>
+                        </button>
+                        <button class="level-nav-btn" data-level="4" onclick="selectLearningLevel(4)">
+                            <span>Level 4</span><small>Locked</small>
+                        </button>
+                        <button class="level-nav-btn" data-level="5" onclick="selectLearningLevel(5)">
+                            <span>Level 5</span><small>Locked</small>
+                        </button>
+                        <button class="level-nav-btn" data-level="6" onclick="selectLearningLevel(6)">
+                            <span>Level 6</span><small>Locked</small>
+                        </button>
+                    </div>
+                </aside>
+
+                <div class="level-detail-area" id="levelDetailArea">
+                    <article class="level-detail-panel active" data-level-panel="1" data-reading-module="Level 1 Reading Brief">
+                        <div class="level-detail-head">
+                            <span class="level-chip">Level 1</span>
+                            <span class="studio-level-duration">45 min</span>
+                        </div>
+                        <h3>Foundation Readiness</h3>
+                        <p class="level-learning-copy" data-level-copy="1">Understand the opening phase of emergency readiness by identifying what can fail first, where people gather, and how your household or school can stay connected. This level trains you to think ahead, check the environment calmly, and prepare the basics before any warning becomes a crisis. You will learn to translate a disaster alert into a practical plan that protects people before property, and that is the foundation of every response path.</p>
+                        <ul>
+                            <li>Plan creation and contact drills</li>
+                            <li>Kit assembly essentials</li>
+                            <li>Local risk awareness</li>
+                        </ul>
+                        <button class="module-complete-btn" data-default-label="Mark Reading Complete" onclick="markModuleComplete('Level 1 Reading Brief', this)"><i class="fas fa-book-open"></i> Mark Reading Complete</button>
+                        <article class="level-media-card lesson-video-card" data-video-id="lessonVideo1" data-watched-percent="0">
+                            <div class="level-media-head">
+                                <span class="level-chip">Video</span>
+                                <h3>Emergency Planning Basics</h3>
+                            </div>
+                            <video id="lessonVideo1" class="level-video lesson-video" controls preload="metadata" playsinline data-fallback-sources="videos/lesson2.mp4|videos/lesson3.mp4">
+                                <source src="videos/lesson1.mp4" type="video/mp4">
+                            </video>
+                            <div class="lesson-watch-row">
+                                <span class="lesson-watch-status">Watched: 0%</span>
+                                <div class="lesson-watch-track"><div class="lesson-watch-fill"></div></div>
+                            </div>
+                            <button class="module-complete-btn video-complete-btn" data-default-label="Complete Video Lesson" data-module-name="Video Lesson: Emergency Planning Basics" onclick="completeVideoLesson(this)"><i class="fas fa-check-circle"></i> Complete Video Lesson</button>
+                        </article>
+                        <div class="level-action-row">
+                            <a class="level-step-chip level-quiz-action" href="quizzes.html?level=1"><i class="fas fa-flag-checkered"></i> Take Level 1 Quiz</a>
+                            <div class="level-badge-status" data-level-badge="1">Badge status: Complete quiz to earn Level 1 badge.</div>
+                        </div>
+                    </article>
+
+                    <article class="level-detail-panel" data-level-panel="2" data-reading-module="Level 2 Reading Brief">
+                        <div class="level-detail-head">
+                            <span class="level-chip">Level 2</span>
+                            <span class="studio-level-duration">55 min</span>
+                        </div>
+                        <h3>Applied Safety Operations</h3>
+                        <p class="level-learning-copy" data-level-copy="2">This level turns the plan into action. You will learn how to move safely, guide classmates or family members, and keep decision-making simple when time is short. The focus is on reading the room, watching exits, and understanding how an orderly movement plan prevents panic. Strong safety habits here reduce mistakes later, especially when visibility, noise, or stress make instructions harder to follow.
+                        </p>
+                        <ul>
+                            <li>Property hazard reduction tasks</li>
+                            <li>Drill choreography execution</li>
+                            <li>Field behavior and safety checks</li>
+                        </ul>
+                        <button class="module-complete-btn" data-default-label="Mark Reading Complete" onclick="markModuleComplete('Level 2 Reading Brief', this)"><i class="fas fa-book-open"></i> Mark Reading Complete</button>
+                        <article class="level-media-card lesson-video-card" data-video-id="lessonVideo2" data-watched-percent="0">
+                            <div class="level-media-head">
+                                <span class="level-chip">Video</span>
+                                <h3>Evacuation Command Drill</h3>
+                            </div>
+                            <video id="lessonVideo2" class="level-video lesson-video" controls preload="metadata" playsinline data-fallback-sources="videos/lesson1.mp4|videos/lesson3.mp4">
+                                <source src="videos/lesson2.mp4" type="video/mp4">
+                            </video>
+                            <div class="lesson-watch-row">
+                                <span class="lesson-watch-status">Watched: 0%</span>
+                                <div class="lesson-watch-track"><div class="lesson-watch-fill"></div></div>
+                            </div>
+                            <button class="module-complete-btn video-complete-btn" data-default-label="Complete Video Lesson" data-module-name="Video Lesson: Evacuation Command Drill" onclick="completeVideoLesson(this)"><i class="fas fa-check-circle"></i> Complete Video Lesson</button>
+                        </article>
+                        <div class="level-action-row">
+                            <a class="level-step-chip level-quiz-action" href="quizzes.html?level=2"><i class="fas fa-flag-checkered"></i> Take Level 2 Quiz</a>
+                            <div class="level-badge-status" data-level-badge="2">Badge status: Complete quiz to earn Level 2 badge.</div>
+                        </div>
+                    </article>
+
+                    <article class="level-detail-panel" data-level-panel="3" data-reading-module="Level 3 Reading Brief">
+                        <div class="level-detail-head">
+                            <span class="level-chip">Level 3</span>
+                            <span class="studio-level-duration">65 min</span>
+                        </div>
+                        <h3>Response Specialist</h3>
+                        <p class="level-learning-copy" data-level-copy="3">At this stage you move from safety awareness into response support. You will learn how to give first aid priorities, communicate injuries clearly, and pass information to the right adults or responders without confusion. The goal is not to be dramatic; it is to be useful, steady, and accurate. Well-sequenced help can reduce harm, save time, and keep the whole response organized when emotions are high.</p>
+                        <ul>
+                            <li>Evacuation operations workflow</li>
+                            <li>First aid competency validation</li>
+                            <li>Response handoff protocol</li>
+                        </ul>
+                        <button class="module-complete-btn" data-default-label="Mark Reading Complete" onclick="markModuleComplete('Level 3 Reading Brief', this)"><i class="fas fa-book-open"></i> Mark Reading Complete</button>
+                        <article class="level-media-card lesson-video-card" data-video-id="lessonVideo3" data-watched-percent="0">
+                            <div class="level-media-head">
+                                <span class="level-chip">Video</span>
+                                <h3>First Aid Rapid Actions</h3>
+                            </div>
+                            <video id="lessonVideo3" class="level-video lesson-video" controls preload="metadata" playsinline data-fallback-sources="videos/lesson2.mp4|videos/lesson4.mp4">
+                                <source src="videos/lesson3.mp4" type="video/mp4">
+                            </video>
+                            <div class="lesson-watch-row">
+                                <span class="lesson-watch-status">Watched: 0%</span>
+                                <div class="lesson-watch-track"><div class="lesson-watch-fill"></div></div>
+                            </div>
+                            <button class="module-complete-btn video-complete-btn" data-default-label="Complete Video Lesson" data-module-name="Video Lesson: First Aid Rapid Actions" onclick="completeVideoLesson(this)"><i class="fas fa-check-circle"></i> Complete Video Lesson</button>
+                        </article>
+                        <div class="level-action-row">
+                            <a class="level-step-chip level-quiz-action" href="quizzes.html?level=3"><i class="fas fa-flag-checkered"></i> Take Level 3 Quiz</a>
+                            <div class="level-badge-status" data-level-badge="3">Badge status: Complete quiz to earn Level 3 badge.</div>
+                        </div>
+                    </article>
+
+                    <article class="level-detail-panel" data-level-panel="4" data-reading-module="Crisis Communication Matrix">
+                        <div class="level-detail-head">
+                            <span class="level-chip">Level 4</span>
+                            <span class="studio-level-duration">70 min</span>
+                        </div>
+                        <h3>Crisis Communication Leader</h3>
+                        <p class="level-learning-copy" data-level-copy="4">Communication decides whether a response stays controlled or becomes chaotic. In this level, you practice short updates, verified information, and calm instructions that can travel across a classroom, a neighborhood, or an emergency team. You will learn how to avoid rumor loops and how to pass the right message to the right person quickly. Clear communication keeps people moving in the same direction.</p>
+                        <ul>
+                            <li>Message hierarchy templates</li>
+                            <li>Incident update cycles</li>
+                            <li>Stakeholder communication control</li>
+                        </ul>
+                        <button class="module-complete-btn" data-default-label="Mark Reading Complete" onclick="markModuleComplete('Crisis Communication Matrix', this)"><i class="fas fa-book-open"></i> Mark Reading Complete</button>
+                        <article class="level-media-card lesson-video-card" data-video-id="lessonVideo4" data-watched-percent="0">
+                            <div class="level-media-head">
+                                <span class="level-chip">Video</span>
+                                <h3>Crisis Communication Protocols</h3>
+                            </div>
+                            <video id="lessonVideo4" class="level-video lesson-video" controls preload="metadata" playsinline data-fallback-sources="videos/lesson3.mp4|videos/lesson5.mp4">
+                                <source src="videos/lesson4.mp4" type="video/mp4">
+                            </video>
+                            <div class="lesson-watch-row">
+                                <span class="lesson-watch-status">Watched: 0%</span>
+                                <div class="lesson-watch-track"><div class="lesson-watch-fill"></div></div>
+                            </div>
+                            <button class="module-complete-btn video-complete-btn" data-default-label="Complete Video Lesson" data-module-name="Video Lesson: Crisis Communication Protocols" onclick="completeVideoLesson(this)"><i class="fas fa-check-circle"></i> Complete Video Lesson</button>
+                        </article>
+                        <div class="level-action-row">
+                            <a class="level-step-chip level-quiz-action" href="quizzes.html?level=4"><i class="fas fa-flag-checkered"></i> Take Level 4 Quiz</a>
+                            <div class="level-badge-status" data-level-badge="4">Badge status: Complete quiz to earn Level 4 badge.</div>
+                        </div>
+                    </article>
+
+                    <article class="level-detail-panel" data-level-panel="5" data-reading-module="Incident Command Playbook">
+                        <div class="level-detail-head">
+                            <span class="level-chip">Level 5</span>
+                            <span class="studio-level-duration">80 min</span>
+                        </div>
+                        <h3>Incident Command Operator</h3>
+                        <p class="level-learning-copy" data-level-copy="5">Here the learning shifts to leadership under pressure. You will learn how to assign roles, protect limited resources, and make sure tasks are not duplicated or ignored. This level emphasizes structure, accountability, and the discipline to keep the response focused on the most important problem first. Strong command habits make it easier for teams to trust each other and act fast without wasting time.</p>
+                        <ul>
+                            <li>Command structure mapping</li>
+                            <li>Resource allocation decisioning</li>
+                            <li>Cross-team communication pacing</li>
+                        </ul>
+                        <button class="module-complete-btn" data-default-label="Mark Reading Complete" onclick="markModuleComplete('Incident Command Playbook', this)"><i class="fas fa-book-open"></i> Mark Reading Complete</button>
+                        <article class="level-media-card lesson-video-card" data-video-id="lessonVideo5" data-watched-percent="0">
+                            <div class="level-media-head">
+                                <span class="level-chip">Video</span>
+                                <h3>Incident Command Simulation</h3>
+                            </div>
+                            <video id="lessonVideo5" class="level-video lesson-video" controls preload="metadata" playsinline data-fallback-sources="videos/lesson4.mp4|videos/lesson6.mp4">
+                                <source src="videos/lesson5.mp4" type="video/mp4">
+                            </video>
+                            <div class="lesson-watch-row">
+                                <span class="lesson-watch-status">Watched: 0%</span>
+                                <div class="lesson-watch-track"><div class="lesson-watch-fill"></div></div>
+                            </div>
+                            <button class="module-complete-btn video-complete-btn" data-default-label="Complete Video Lesson" data-module-name="Video Lesson: Incident Command Simulation" onclick="completeVideoLesson(this)"><i class="fas fa-check-circle"></i> Complete Video Lesson</button>
+                        </article>
+                        <div class="level-action-row">
+                            <a class="level-step-chip level-quiz-action" href="quizzes.html?level=5"><i class="fas fa-flag-checkered"></i> Take Level 5 Quiz</a>
+                            <div class="level-badge-status" data-level-badge="5">Badge status: Complete quiz to earn Level 5 badge.</div>
+                        </div>
+                    </article>
+
+                    <article class="level-detail-panel" data-level-panel="6" data-reading-module="Multi-Hazard Integration">
+                        <div class="level-detail-head">
+                            <span class="level-chip">Level 6</span>
+                            <span class="studio-level-duration">90 min</span>
+                        </div>
+                        <h3>Multi-Hazard Response Lead</h3>
+                        <p class="level-learning-copy" data-level-copy="6">The final level prepares you to think beyond one hazard and connect multiple risks into one clear response strategy. You will learn how to compare threats, choose priorities, and keep recovery in view while the response is still happening. This is where all the previous learning comes together: planning, movement, first aid, communication, command, and resilience. Completing this level means you are ready for the certificate path.</p>
+                        <ul>
+                            <li>Compound event planning</li>
+                            <li>Community recovery orchestration</li>
+                            <li>Advanced incident simulation</li>
+                        </ul>
+                        <button class="module-complete-btn" data-default-label="Mark Reading Complete" onclick="markModuleComplete('Multi-Hazard Integration', this)"><i class="fas fa-book-open"></i> Mark Reading Complete</button>
+                        <article class="level-media-card lesson-video-card" data-video-id="lessonVideo6" data-watched-percent="0">
+                            <div class="level-media-head">
+                                <span class="level-chip">Video</span>
+                                <h3>Multi-Hazard Strategy Briefing</h3>
+                            </div>
+                            <video id="lessonVideo6" class="level-video lesson-video" controls preload="metadata" playsinline data-fallback-sources="videos/lesson5.mp4|videos/lesson1.mp4">
+                                <source src="videos/lesson6.mp4" type="video/mp4">
+                            </video>
+                            <div class="lesson-watch-row">
+                                <span class="lesson-watch-status">Watched: 0%</span>
+                                <div class="lesson-watch-track"><div class="lesson-watch-fill"></div></div>
+                            </div>
+                            <button class="module-complete-btn video-complete-btn" data-default-label="Complete Video Lesson" data-module-name="Video Lesson: Multi-Hazard Strategy" onclick="completeVideoLesson(this)"><i class="fas fa-check-circle"></i> Complete Video Lesson</button>
+                        </article>
+                        <div class="level-action-row">
+                            <a class="level-step-chip level-quiz-action" href="quizzes.html?level=6"><i class="fas fa-flag-checkered"></i> Take Level 6 Quiz</a>
+                            <div class="level-badge-status" data-level-badge="6">Badge status: Complete quiz to earn Level 6 badge.</div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <div class="level-checkpoint-flow">
+                <h3><i class="fas fa-diagram-project"></i> Learning Flow</h3>
+                <div class="flow-steps">
+                    <div class="flow-step"><strong>1.</strong> Complete modules in your unlocked level</div>
+                    <div class="flow-step"><strong>2.</strong> Watch 85% or more of required guided video lessons</div>
+                    <div class="flow-step"><strong>3.</strong> Finish level brief and pass level quiz with 70% or above</div>
+                    <div class="flow-step"><strong>4.</strong> Earn badge, unlock next level, and continue to command tracks</div>
+                </div>
+            </div>
+
+            <!-- Module Tabs -->
+            <div class="module-tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'preparedness')">
+                    <i class="fas fa-clipboard-list"></i> Disaster Preparedness
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'dos-donts')">
+                    <i class="fas fa-check-circle"></i> Do's and Don'ts
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'evacuation')">
+                    <i class="fas fa-running"></i> Evacuation Plans
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'first-aid')">
+                    <i class="fas fa-medkit"></i> First Aid Basics
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div id="preparedness" class="tab-content active">
+                <h2>Disaster Preparedness Steps</h2>
+                
+                <div class="accordion">
+                    <!-- Accordion Item 1 -->
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-home"></i> 1. Create an Emergency Plan</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p><strong>Family Communication Plan:</strong></p>
+                            <ul>
+                                <li>Establish a meeting point for family members</li>
+                                <li>Maintain a list of emergency contacts</li>
+                                <li>Designate an out-of-town contact person</li>
+                                <li>Ensure everyone knows emergency numbers</li>
+                            </ul>
+                            <p><strong>Evacuation Routes:</strong></p>
+                            <ul>
+                                <li>Identify multiple evacuation routes from home and school</li>
+                                <li>Practice evacuation drills regularly</li>
+                                <li>Know the location of emergency shelters</li>
+                            </ul>
+                            <button class="module-complete-btn" data-default-label="Mark as Complete" onclick="markModuleComplete('Create Emergency Plan', this)"><i class="fas fa-check-circle"></i> Mark as Complete</button>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 2 -->
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-box"></i> 2. Build an Emergency Kit</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p><strong>Essential Items (3-day supply):</strong></p>
+                            <ul>
+                                <li><strong>Water:</strong> 1 gallon per person per day</li>
+                                <li><strong>Food:</strong> Non-perishable items (canned food, energy bars)</li>
+                                <li><strong>Medications:</strong> Prescription and over-the-counter medicines</li>
+                                <li><strong>First Aid Kit:</strong> Bandages, antiseptics, pain relievers</li>
+                                <li><strong>Flashlight & Batteries:</strong> Extra batteries and portable chargers</li>
+                                <li><strong>Radio:</strong> Battery-powered or hand-crank radio</li>
+                                <li><strong>Documents:</strong> Copies of important documents in waterproof container</li>
+                                <li><strong>Cash:</strong> ATMs may not work during disasters</li>
+                                <li><strong>Clothing:</strong> Extra clothes and blankets</li>
+                                <li><strong>Hygiene Items:</strong> Toilet paper, soap, sanitizer</li>
+                            </ul>
+                            <button class="module-complete-btn" data-default-label="Mark as Complete" onclick="markModuleComplete('Build Emergency Kit', this)"><i class="fas fa-check-circle"></i> Mark as Complete</button>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 3 -->
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-info-circle"></i> 3. Stay Informed</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <ul>
+                                <li>Monitor weather alerts and warnings</li>
+                                <li>Sign up for emergency notification systems</li>
+                                <li>Follow official social media accounts</li>
+                                <li>Download emergency alert apps</li>
+                                <li>Keep a battery-powered radio handy</li>
+                                <li>Understand local disaster risks</li>
+                            </ul>
+                            <button class="module-complete-btn" data-default-label="Mark as Complete" onclick="markModuleComplete('Stay Informed', this)"><i class="fas fa-check-circle"></i> Mark as Complete</button>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 4 -->
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-building"></i> 4. Secure Your Property</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <ul>
+                                <li>Install smoke detectors and test them monthly</li>
+                                <li>Know locations of utility shut-offs (gas, water, electricity)</li>
+                                <li>Secure heavy furniture and appliances</li>
+                                <li>Clear gutters and drains</li>
+                                <li>Trim trees near buildings</li>
+                                <li>Reinforce windows and doors if in high-risk areas</li>
+                                <li>Have fire extinguishers accessible</li>
+                            </ul>
+                            <button class="module-complete-btn" data-default-label="Mark as Complete" onclick="markModuleComplete('Secure Your Property', this)"><i class="fas fa-check-circle"></i> Mark as Complete</button>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 5 -->
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-users"></i> 5. Practice and Train</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <ul>
+                                <li>Conduct regular disaster drills (earthquake, fire, lockdown)</li>
+                                <li>Learn CPR and first aid</li>
+                                <li>Practice "Drop, Cover, and Hold On" for earthquakes</li>
+                                <li>Review and update emergency plans annually</li>
+                                <li>Ensure all family members know the plan</li>
+                                <li>Participate in community preparedness programs</li>
+                            </ul>
+                            <button class="module-complete-btn" data-default-label="Mark as Complete" onclick="markModuleComplete('Practice and Train', this)"><i class="fas fa-check-circle"></i> Mark as Complete</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="dos-donts" class="tab-content">
+                <h2>Do's and Don'ts During Disasters</h2>
+                
+                <div class="dos-donts-grid">
+                    <div class="dos-column">
+                        <h3><i class="fas fa-check-circle"></i> DO'S</h3>
+                        <ul class="dos-list">
+                            <li><i class="fas fa-check"></i> Stay calm and think clearly</li>
+                            <li><i class="fas fa-check"></i> Follow official instructions and evacuation orders</li>
+                            <li><i class="fas fa-check"></i> Help others, especially elderly and disabled</li>
+                            <li><i class="fas fa-check"></i> Keep emergency contacts readily available</li>
+                            <li><i class="fas fa-check"></i> Use battery-powered radio for updates</li>
+                            <li><i class="fas fa-check"></i> Turn off utilities if instructed</li>
+                            <li><i class="fas fa-check"></i> Wear protective clothing and shoes</li>
+                            <li><i class="fas fa-check"></i> Take your emergency kit when evacuating</li>
+                            <li><i class="fas fa-check"></i> Close all windows and doors before leaving</li>
+                            <li><i class="fas fa-check"></i> Stay away from damaged buildings</li>
+                            <li><i class="fas fa-check"></i> Keep mobile phones charged</li>
+                            <li><i class="fas fa-check"></i> Check on neighbors after the disaster</li>
+                        </ul>
+                    </div>
+
+                    <div class="donts-column">
+                        <h3><i class="fas fa-times-circle"></i> DON'TS</h3>
+                        <ul class="donts-list">
+                            <li><i class="fas fa-times"></i> Don't panic or create confusion</li>
+                            <li><i class="fas fa-times"></i> Don't ignore warnings and alerts</li>
+                            <li><i class="fas fa-times"></i> Don't use elevators during emergencies</li>
+                            <li><i class="fas fa-times"></i> Don't spread rumors or misinformation</li>
+                            <li><i class="fas fa-times"></i> Don't make unnecessary phone calls</li>
+                            <li><i class="fas fa-times"></i> Don't return to damaged buildings</li>
+                            <li><i class="fas fa-times"></i> Don't touch downed power lines</li>
+                            <li><i class="fas fa-times"></i> Don't drive through flooded areas</li>
+                            <li><i class="fas fa-times"></i> Don't light matches or candles if gas leak suspected</li>
+                            <li><i class="fas fa-times"></i> Don't drink contaminated water</li>
+                            <li><i class="fas fa-times"></i> Don't go sightseeing in affected areas</li>
+                            <li><i class="fas fa-times"></i> Don't obstruct emergency responders</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="simulation-checklist">
+                    <h3><i class="fas fa-clipboard-check"></i> Field Simulation Checklist</h3>
+                    <p>Use this in mock drills to validate preparedness behavior under time pressure.</p>
+                    <ul>
+                        <li>Alert acknowledged within 30 seconds</li>
+                        <li>Correct evacuation role assigned to each member</li>
+                        <li>Risk communication delivered clearly and calmly</li>
+                        <li>Assembly point headcount completed accurately</li>
+                        <li>Post-incident report documented with evidence</li>
+                    </ul>
+                    <button class="module-complete-btn" data-default-label="Complete This Track" onclick="markModuleComplete('Dos and Donts Mastery', this)"><i class="fas fa-check-circle"></i> Complete This Track</button>
+                </div>
+            </div>
+
+            <div id="evacuation" class="tab-content">
+                <h2>Evacuation Plans</h2>
+                
+                <div class="evacuation-content">
+                    <div class="evac-section">
+                        <h3><i class="fas fa-map-marked-alt"></i> Planning Your Evacuation</h3>
+                        <p>A well-planned evacuation can save lives. Follow these steps to prepare:</p>
+                        <ol class="numbered-list">
+                            <li><strong>Identify Evacuation Routes:</strong> Know at least two ways to exit your home, classroom, and building</li>
+                            <li><strong>Designate Meeting Points:</strong> Choose safe locations where family/group can reunite</li>
+                            <li><strong>Plan for Transportation:</strong> Have multiple transportation options planned</li>
+                            <li><strong>Account for Everyone:</strong> Have a system to track all students/family members</li>
+                            <li><strong>Special Needs:</strong> Plan for elderly, disabled, and pets</li>
+                            <li><strong>Document Everything:</strong> Keep evacuation plans written and accessible</li>
+                        </ol>
+                    </div>
+
+                    <div class="evac-section">
+                        <h3><i class="fas fa-clock"></i> During Evacuation</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker">1</div>
+                                <div class="timeline-content">
+                                    <h4>Stay Calm</h4>
+                                    <p>Don't run or push. Move quickly but safely</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">2</div>
+                                <div class="timeline-content">
+                                    <h4>Follow Instructions</h4>
+                                    <p>Listen to teachers, authorities, and emergency personnel</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">3</div>
+                                <div class="timeline-content">
+                                    <h4>Use Designated Routes</h4>
+                                    <p>Follow marked evacuation paths and exits</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">4</div>
+                                <div class="timeline-content">
+                                    <h4>Help Others</h4>
+                                    <p>Assist those who need help, but don't delay evacuation</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">5</div>
+                                <div class="timeline-content">
+                                    <h4>Go to Assembly Point</h4>
+                                    <p>Proceed directly to the designated safe area</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">6</div>
+                                <div class="timeline-content">
+                                    <h4>Stay at Assembly Point</h4>
+                                    <p>Wait for further instructions; don't leave</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="evac-section">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Important Reminders</h3>
+                        <div class="reminder-boxes">
+                            <div class="reminder-box warning">
+                                <i class="fas fa-ban"></i>
+                                <p>Never use elevators during evacuation</p>
+                            </div>
+                            <div class="reminder-box warning">
+                                <i class="fas fa-undo"></i>
+                                <p>Don't return for belongings</p>
+                            </div>
+                            <div class="reminder-box info">
+                                <i class="fas fa-door-open"></i>
+                                <p>Close doors as you leave (don't lock)</p>
+                            </div>
+                            <div class="reminder-box info">
+                                <i class="fas fa-mobile-alt"></i>
+                                <p>Keep your phone with you</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="evac-section operations-grid">
+                        <div class="ops-card">
+                            <h4><i class="fas fa-bullhorn"></i> Command Communication</h4>
+                            <p>Use short, repeatable commands. Confirm understanding before movement.</p>
+                        </div>
+                        <div class="ops-card">
+                            <h4><i class="fas fa-stopwatch"></i> Time Objective</h4>
+                            <p>Target complete evacuation and count validation in under 6 minutes.</p>
+                        </div>
+                        <div class="ops-card">
+                            <h4><i class="fas fa-user-check"></i> Accountability</h4>
+                            <p>Track vulnerable individuals first and assign dedicated escorts.</p>
+                        </div>
+                    </div>
+                    <button class="module-complete-btn" data-default-label="Complete This Track" onclick="markModuleComplete('Evacuation Operations', this)"><i class="fas fa-check-circle"></i> Complete This Track</button>
+                </div>
+            </div>
+
+            <div id="first-aid" class="tab-content">
+                <h2>First Aid Basics</h2>
+                
+                <div class="first-aid-content">
+                    <div class="alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <p><strong>Important:</strong> First aid is emergency care given immediately to an injured person. It can save lives, but always call for professional medical help when needed.</p>
+                    </div>
+
+                    <div class="first-aid-grid">
+                        <div class="first-aid-card">
+                            <div class="fa-icon">
+                                <i class="fas fa-band-aid"></i>
+                            </div>
+                            <h3>Bleeding</h3>
+                            <ol>
+                                <li>Apply direct pressure with clean cloth</li>
+                                <li>Keep pressure for 10-15 minutes</li>
+                                <li>Elevate injured part above heart</li>
+                                <li>Don't remove cloth if blood soaks through</li>
+                                <li>Seek medical help if bleeding persists</li>
+                            </ol>
+                        </div>
+
+                        <div class="first-aid-card">
+                            <div class="fa-icon">
+                                <i class="fas fa-fire-alt"></i>
+                            </div>
+                            <h3>Burns</h3>
+                            <ol>
+                                <li>Remove from heat source immediately</li>
+                                <li>Cool burn with running water (10-20 minutes)</li>
+                                <li>Remove jewelry and tight clothing</li>
+                                <li>Cover with sterile, non-stick bandage</li>
+                                <li>Don't apply ice, butter, or ointments</li>
+                                <li>Seek medical help for severe burns</li>
+                            </ol>
+                        </div>
+
+                        <div class="first-aid-card">
+                            <div class="fa-icon">
+                                <i class="fas fa-bone"></i>
+                            </div>
+                            <h3>Fractures</h3>
+                            <ol>
+                                <li>Don't move the injured person</li>
+                                <li>Immobilize the injured area</li>
+                                <li>Apply ice pack to reduce swelling</li>
+                                <li>Don't try to realign the bone</li>
+                                <li>Call for emergency medical help</li>
+                            </ol>
+                        </div>
+
+                        <div class="first-aid-card">
+                            <div class="fa-icon">
+                                <i class="fas fa-lungs"></i>
+                            </div>
+                            <h3>Choking</h3>
+                            <ol>
+                                <li>Ask "Are you choking?"</li>
+                                <li>If unable to speak/cough, perform Heimlich maneuver</li>
+                                <li>Stand behind person, wrap arms around waist</li>
+                                <li>Make fist above navel, thrust inward and upward</li>
+                                <li>Repeat until object dislodges</li>
+                                <li>Call emergency services if unsuccessful</li>
+                            </ol>
+                        </div>
+
+                        <div class="first-aid-card">
+                            <div class="fa-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h3>CPR (Cardiopulmonary Resuscitation)</h3>
+                            <ol>
+                                <li>Check for responsiveness and breathing</li>
+                                <li>Call emergency services (102/108)</li>
+                                <li>Place heel of hand on center of chest</li>
+                                <li>Push hard and fast (100-120 compressions/min)</li>
+                                <li>Give 30 compressions, then 2 rescue breaths</li>
+                                <li>Continue until help arrives or person recovers</li>
+                            </ol>
+                        </div>
+
+                        <div class="first-aid-card">
+                            <div class="fa-icon">
+                                <i class="fas fa-head-side-virus"></i>
+                            </div>
+                            <h3>Shock</h3>
+                            <ol>
+                                <li>Lay person down and elevate legs</li>
+                                <li>Keep them warm with blanket</li>
+                                <li>Don't give food or water</li>
+                                <li>Monitor breathing and pulse</li>
+                                <li>Reassure the person</li>
+                                <li>Call for emergency help immediately</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="first-aid-kit-section">
+                        <h3><i class="fas fa-medkit"></i> First Aid Kit Essentials</h3>
+                        <div class="kit-grid">
+                            <div class="kit-item"><i class="fas fa-check"></i> Adhesive bandages (various sizes)</div>
+                            <div class="kit-item"><i class="fas fa-check"></i> Sterile gauze pads</div>
+                            <div class="kit-item"><i class="fas fa-check"></i> Adhesive tape</div>
+                            <div class="kit-item"><i class="fas fa-check"></i> Antiseptic wipes</div>
+                            <div class="kit-item"><i class="fas fa-check"></i> Antibiotic ointment</div>
+                            <div class="kit-item"><i class="fas fa-check"></i> Pain relievers</div>
+                            <div class="kit-item"><i class="fas fa-check"></i> Scissors and tweezers</div>
+                            <div class="kit-item"><i class="fas fa-check"></i> Disposable gloves</div>
+                            <div class="kit-item"><i class="fas fa-check"></i> CPR face shield</div>
+                            <div class="kit-item"><i class="fas fa-check"></i> Thermometer</div>
+                            <div class="kit-item"><i class="fas fa-check"></i> Emergency blanket</div>
+                            <div class="kit-item"><i class="fas fa-check"></i> First aid manual</div>
+                        </div>
+                    </div>
+
+                    <div class="competency-note">
+                        <h3><i class="fas fa-certificate"></i> Competency Milestone</h3>
+                        <p>Complete this track to unlock your clinical response badge and boost your safety specialist rank.</p>
+                        <button class="module-complete-btn" data-default-label="Complete This Track" onclick="markModuleComplete('First Aid Competency', this)"><i class="fas fa-check-circle"></i> Complete This Track</button>
+                    </div>
+                </div>
+            </div>
+
+            <section class="track-recap-section">
+                <div class="track-recap-header">
+                    <h2><i class="fas fa-route"></i> Learning Recap & Certificate Path</h2>
+                    <p>Finish all six levels, clear each quiz, and your certificate will unlock automatically on the student dashboard.</p>
+                </div>
+                <div class="track-recap-grid">
+                    <div class="track-recap-card">
+                        <i class="fas fa-book-open"></i>
+                        <h3>Learn</h3>
+                        <p>Read the level content carefully before moving forward. Every level is designed to build depth, not just speed.</p>
+                    </div>
+                    <div class="track-recap-card">
+                        <i class="fas fa-video"></i>
+                        <h3>Watch</h3>
+                        <p>Use the guided video for each level to connect concepts with real actions and emergency rhythm.</p>
+                    </div>
+                    <div class="track-recap-card">
+                        <i class="fas fa-certificate"></i>
+                        <h3>Certify</h3>
+                        <p>After all six levels are completed and passed, the certificate appears on your student dashboard with verification details.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-shield-alt"></i> DPRES</h3>
+                    <p>Disaster Preparedness and Response Education System for Schools and Colleges</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="disaster-types.html">Disaster Types</a></li>
+                        <li><a href="learning-modules.html">Learning Modules</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="emergency-guidelines.html">Emergency Guidelines</a></li>
+                        <li><a href="quizzes.html">Quizzes</a></li>
+                        <li><a href="#">Download Materials</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@dpres.edu</li>
+                        <li><i class="fas fa-phone"></i> +1 (800) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Education Center, City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DPRES - Disaster Preparedness and Response Education System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+    <script>
+        const disasterTrackData = {
+            earthquake: {
+                label: 'Earthquake Response Track',
+                intro: 'Build a practical earthquake response sequence from first alert to recovery. The track focuses on keeping people calm, moving safely, communicating clearly, and organizing aftershocks, damage checks, and return-to-class decisions.',
+                levels: [
+                    {
+                        title: 'Level 1 - Shake Awareness',
+                        video: 'Earthquake Preparedness Briefing',
+                        description: 'Earthquake readiness starts with awareness of safe spaces, falling objects, and the first seconds after shaking begins. You learn how to identify structural risks, protect your head and neck, and calm the people around you. The main habit is simple: stay low, stay covered, and wait for the movement to stop before you decide the next step.',
+                        bullets: ['Identify safe cover points in every room', 'Protect head and neck immediately', 'Stay calm while the shaking continues']
+                    },
+                    {
+                        title: 'Level 2 - Drop, Cover, Hold',
+                        video: 'Earthquake Evacuation Drill',
+                        description: 'This level builds muscle memory for the core earthquake response action. You practice dropping to the ground, covering under sturdy furniture, and holding on until the motion ends. The focus is not speed alone; it is smart movement, avoiding windows, and keeping your body protected until the environment is stable enough to move again.',
+                        bullets: ['Practice the response as a reflex', 'Avoid windows, shelves, and loose objects', 'Move only when it is safe to do so']
+                    },
+                    {
+                        title: 'Level 3 - Injury Check',
+                        video: 'Rapid Post-Shake Assessment',
+                        description: 'After the shaking stops, the first priority is people. You learn how to check for visible injuries, listen for trapped persons, and report problems without panic. This level emphasizes quick observation, basic first aid awareness, and the discipline to avoid rushing into damaged areas before a safe assessment has happened.',
+                        bullets: ['Check for injuries before moving far', 'Listen for signs of trapped people', 'Report hazards clearly to leaders']
+                    },
+                    {
+                        title: 'Level 4 - Communication Control',
+                        video: 'Earthquake Communication Protocols',
+                        description: 'Earthquake response gets safer when communication is short, direct, and confirmed. In this stage you learn to send location, injury, and damage updates in a way that helps others decide quickly. You also learn how to avoid rumors and keep everyone focused on verified information while aftershocks or secondary risks remain possible.',
+                        bullets: ['Use clear status updates', 'Confirm instructions before moving', 'Avoid rumor-driven decisions']
+                    },
+                    {
+                        title: 'Level 5 - Command Coordination',
+                        video: 'Incident Command After Earthquake',
+                        description: 'When the response becomes larger, roles need to be divided and tracked. This level teaches how to coordinate exits, escorts, supply checks, and accountability. You are learning the difference between reacting emotionally and leading with structure, which matters when the damage is uncertain and every person needs a defined task.',
+                        bullets: ['Assign roles and backups', 'Track who has moved and who remains', 'Keep response tasks organized']
+                    },
+                    {
+                        title: 'Level 6 - Recovery Leadership',
+                        video: 'Multi-Hazard Earthquake Recovery',
+                        description: 'The final earthquake level looks beyond immediate survival and into recovery. You learn how to evaluate damage, support reunification, and think about safe return criteria after a major event. This is the point where earlier planning, communication, and command skills combine into a complete readiness workflow that can earn your certificate.',
+                        bullets: ['Assess damage before re-entry', 'Support reunification and reporting', 'Plan the safe return workflow']
+                    }
+                ]
+            },
+            flood: {
+                label: 'Flood Safety Track',
+                intro: 'Follow a flood safety path that covers early warning, safe movement, rescue awareness, contamination control, and recovery planning. The learning steps help you think about rising water, stronger currents, and how to avoid dangerous shortcuts.',
+                levels: [
+                    {
+                        title: 'Level 1 - Rising Water Awareness',
+                        video: 'Flood Preparedness Briefing',
+                        description: 'Flood safety begins with reading the environment before water rises. You learn how drainage, weather alerts, and low-lying routes affect your safety choices. The lesson is to notice early changes, keep valuables above risk, and prepare movement plans before water blocks roads or enters buildings.',
+                        bullets: ['Watch local rain and river alerts', 'Move valuables and documents higher', 'Plan routes that avoid low ground']
+                    },
+                    {
+                        title: 'Level 2 - Safe Movement',
+                        video: 'Flood Evacuation Drill',
+                        description: 'This level teaches what to do when water is already threatening access roads and safe exits. You learn to move early, not late, and to avoid walking or driving through moving water. The goal is disciplined movement toward higher ground while keeping groups together and avoiding panic decisions.',
+                        bullets: ['Evacuate before routes are blocked', 'Avoid moving water and flooded roads', 'Keep groups together during movement']
+                    },
+                    {
+                        title: 'Level 3 - Rescue Support',
+                        video: 'Flood Rescue Coordination',
+                        description: 'Floods often create isolated people, stranded vehicles, and hidden hazards. You learn how to recognize when direct rescue is unsafe, how to signal for help correctly, and how to support responders with exact location details. This level emphasizes patience, clarity, and awareness of current strength.',
+                        bullets: ['Signal location clearly and safely', 'Avoid improvised rescue in strong current', 'Share exact details with responders']
+                    },
+                    {
+                        title: 'Level 4 - Health Protection',
+                        video: 'Flood Health and Hygiene',
+                        description: 'After floodwater enters living spaces, the safety challenge includes contamination, illness, and damaged supplies. You learn how to protect drinking water, avoid contact with dirty water, and stay alert for electrical risks. This level turns flood response into a public health habit, not just a movement decision.',
+                        bullets: ['Protect drinking water supplies', 'Avoid contact with contaminated water', 'Watch for electrical hazards after flooding']
+                    },
+                    {
+                        title: 'Level 5 - Community Coordination',
+                        video: 'Flood Incident Command',
+                        description: 'Flood response often affects neighborhoods, schools, and transport together. You learn how to coordinate with community helpers, share shelter information, and prioritize those who need assistance first. The objective is to keep the response organized so scarce resources reach the right people at the right time.',
+                        bullets: ['Share shelter and relief updates', 'Prioritize vulnerable households', 'Keep response information organized']
+                    },
+                    {
+                        title: 'Level 6 - Recovery and Rebuild',
+                        video: 'Flood Recovery Strategy',
+                        description: 'The last flood level focuses on recovery decisions after the water recedes. You learn how to inspect rooms safely, document damage, and rebuild routines while staying alert to mold, structural issues, and future flood warnings. This stage ties the entire track together and prepares you for the certificate milestone.',
+                        bullets: ['Inspect before re-entry', 'Document damage and hazards', 'Rebuild with future flood readiness']
+                    }
+                ]
+            },
+            fire: {
+                label: 'Fire Readiness Track',
+                intro: 'Study how fire starts, spreads, and is contained through quick detection, safe exit habits, communication, and recovery. This track helps you understand smoke, heat, evacuation order, and how to protect people and property under stress.',
+                levels: [
+                    {
+                        title: 'Level 1 - Fire Awareness',
+                        video: 'Fire Safety Overview',
+                        description: 'Fire readiness starts with noticing hazards before they become emergencies. You learn how overloaded outlets, blocked exits, and unattended heat sources create risk. The lesson teaches awareness, early reporting, and the discipline to keep common areas clear so fire has fewer chances to spread.',
+                        bullets: ['Spot common ignition risks', 'Keep exits free and visible', 'Report smoke or heat immediately']
+                    },
+                    {
+                        title: 'Level 2 - Safe Evacuation',
+                        video: 'Fire Exit Drill',
+                        description: 'This level focuses on fast but orderly evacuation. You learn how smoke moves, why low movement can help, and why elevators are never the answer during a fire event. The main goal is to leave with purpose, close doors, and guide others toward the safest exit path.',
+                        bullets: ['Stay low where smoke is present', 'Use stairs and designated exits', 'Close doors behind you']
+                    },
+                    {
+                        title: 'Level 3 - Suppression Basics',
+                        video: 'Fire Extinguisher Practice',
+                        description: 'When a fire is small and conditions are safe, trained response can sometimes control it early. You learn the limits of extinguisher use, how to assess whether to fight or flee, and how to protect yourself while keeping escape routes open. The purpose is caution, not heroics.',
+                        bullets: ['Use extinguishers only for small fires', 'Keep an exit behind you', 'Know when to stop and evacuate']
+                    },
+                    {
+                        title: 'Level 4 - Smoke and Health',
+                        video: 'Smoke Response Briefing',
+                        description: 'Fire danger is not only flames. Smoke can reduce visibility, irritate lungs, and change evacuation choices in seconds. This level teaches how to recognize worsening air conditions, protect breathing as much as possible, and move people toward cleaner air without losing the route or the group.',
+                        bullets: ['Watch visibility and breathing effects', 'Move to cleaner air quickly', 'Keep the group together during exit']
+                    },
+                    {
+                        title: 'Level 5 - Fire Command',
+                        video: 'Fire Command Operations',
+                        description: 'Fire response needs command structure to avoid wasted movement and repeated checks. You learn how to assign search, evacuation, and communication tasks while tracking which areas are clear and which remain unsafe. Good command keeps responders calm and prevents people from re-entering danger zones too early.',
+                        bullets: ['Assign search and communication roles', 'Track unsafe areas clearly', 'Prevent premature re-entry']
+                    },
+                    {
+                        title: 'Level 6 - Recovery and Prevention',
+                        video: 'Fire Recovery and Prevention',
+                        description: 'The final fire level brings together response and prevention. You learn how to document causes, improve safety habits, and rebuild with stronger protection for the future. Completing this level means you can explain how fire safety works from prevention to recovery, which is the final step before certificate issuance.',
+                        bullets: ['Document causes and lessons learned', 'Improve prevention habits', 'Plan for stronger rebuilding']
+                    }
+                ]
+            }
+        };
+
+        function applyDisasterTrack(trackKey) {
+            const track = disasterTrackData[trackKey] || disasterTrackData.earthquake;
+            const intro = document.querySelector('.module-intro .lead');
+            const trackLabel = document.getElementById('trackLabelText');
+            const selectorCards = document.querySelectorAll('.disaster-track-card');
+            const panels = document.querySelectorAll('.level-detail-panel');
+
+            if (intro) {
+                intro.textContent = track.intro;
+            }
+
+            if (trackLabel) {
+                trackLabel.textContent = track.label;
+            }
+
+            selectorCards.forEach((button) => {
+                button.classList.toggle('active', button.getAttribute('data-track') === trackKey);
+            });
+
+            panels.forEach((panel, index) => {
+                const levelData = track.levels[index];
+                if (!levelData) {
+                    return;
+                }
+
+                const title = panel.querySelector('h3');
+                const description = panel.querySelector('.level-learning-copy');
+                const bulletList = panel.querySelector('ul');
+                const videoTitle = panel.querySelector('.lesson-video-card .level-media-head h3');
+
+                if (title) {
+                    title.textContent = levelData.title;
+                }
+                if (description) {
+                    description.textContent = levelData.description;
+                }
+                if (bulletList) {
+                    bulletList.innerHTML = levelData.bullets.map((bullet) => `<li>${bullet}</li>`).join('');
+                }
+                if (videoTitle) {
+                    videoTitle.textContent = levelData.video;
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const selectedTrack = new URLSearchParams(window.location.search).get('disaster') || 'earthquake';
+            applyDisasterTrack(selectedTrack);
+        });
+    </script>
+</body>
+</html>

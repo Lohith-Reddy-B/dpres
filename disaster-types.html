@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about different types of disasters">
+    <title>Disaster Types - DPRES</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>DPRES</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="disaster-types.html" class="active">Disaster Types</a></li>
+                <li><a href="learning-modules.html">Learning Modules</a></li>
+                <li><a href="emergency-guidelines.html">Emergency Guidelines</a></li>
+                <li><a href="quizzes.html">Quizzes & Assessments</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Types of Disasters</h1>
+            <p>Understanding different disasters helps you prepare better</p>
+        </div>
+    </section>
+
+    <!-- Disaster Types Section -->
+    <section class="disaster-types">
+        <div class="container">
+            <div class="disaster-intro">
+                <p class="lead">Disasters can be natural or man-made. Understanding each type is crucial for effective preparedness and response. Explore the cards below and preview quick animated clips for each disaster type.</p>
+            </div>
+
+            <div class="disaster-grid">
+                <!-- Earthquake -->
+                <div class="disaster-card" data-disaster="earthquake">
+                    <div class="disaster-icon earthquake-icon">
+                        <i class="fas fa-house-damage"></i>
+                    </div>
+                    <h3>Earthquake</h3>
+                    <p>Sudden ground shaking caused by tectonic plate movements.</p>
+                    <button class="btn-read-more" onclick="openModal('earthquakeModal')">Learn More</button>
+                </div>
+
+                <!-- Flood -->
+                <div class="disaster-card" data-disaster="flood">
+                    <div class="disaster-icon flood-icon">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <h3>Flood</h3>
+                    <p>Overflow of water submerging normally dry land areas.</p>
+                    <button class="btn-read-more" onclick="openModal('floodModal')">Learn More</button>
+                </div>
+
+                <!-- Cyclone -->
+                <div class="disaster-card" data-disaster="cyclone">
+                    <div class="disaster-icon cyclone-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3>Cyclone/Hurricane</h3>
+                    <p>Violent rotating storm systems with strong winds.</p>
+                    <button class="btn-read-more" onclick="openModal('cycloneModal')">Learn More</button>
+                </div>
+
+                <!-- Fire -->
+                <div class="disaster-card" data-disaster="fire">
+                    <div class="disaster-icon fire-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Fire</h3>
+                    <p>Uncontrolled combustion causing damage and danger.</p>
+                    <button class="btn-read-more" onclick="openModal('fireModal')">Learn More</button>
+                </div>
+
+                <!-- Tsunami -->
+                <div class="disaster-card" data-disaster="tsunami">
+                    <div class="disaster-icon tsunami-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <h3>Tsunami</h3>
+                    <p>Large ocean waves caused by underwater disturbances.</p>
+                    <button class="btn-read-more" onclick="openModal('tsunamiModal')">Learn More</button>
+                </div>
+
+                <!-- Pandemic -->
+                <div class="disaster-card" data-disaster="pandemic">
+                    <div class="disaster-icon pandemic-icon">
+                        <i class="fas fa-virus"></i>
+                    </div>
+                    <h3>Pandemic</h3>
+                    <p>Widespread disease outbreak affecting large populations.</p>
+                    <button class="btn-read-more" onclick="openModal('pandemicModal')">Learn More</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Modals for Detailed Information -->
+    <!-- Earthquake Modal -->
+    <div id="earthquakeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('earthquakeModal')">&times;</span>
+            <h2><i class="fas fa-house-damage"></i> Earthquake</h2>
+            <div class="modal-body">
+                <h3>What is an Earthquake?</h3>
+                <p>An earthquake is the sudden shaking of the ground caused by the movement of tectonic plates beneath Earth's surface. The point where the earthquake starts is called the focus or hypocenter, and the point directly above it on the surface is the epicenter.</p>
+                
+                <h3>Causes</h3>
+                <ul>
+                    <li>Tectonic plate movements</li>
+                    <li>Volcanic activity</li>
+                    <li>Human activities (mining, reservoir filling)</li>
+                </ul>
+
+                <h3>Warning Signs</h3>
+                <ul>
+                    <li>Small tremors or foreshocks</li>
+                    <li>Unusual animal behavior</li>
+                    <li>Changes in groundwater levels</li>
+                </ul>
+
+                <h3>Immediate Actions</h3>
+                <ul>
+                    <li><strong>DROP:</strong> Drop to your hands and knees</li>
+                    <li><strong>COVER:</strong> Cover your head and neck under a sturdy desk or table</li>
+                    <li><strong>HOLD ON:</strong> Hold on until shaking stops</li>
+                    <li>Stay away from windows, mirrors, and heavy objects</li>
+                    <li>If outside, move to an open area away from buildings</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flood Modal -->
+    <div id="floodModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('floodModal')">&times;</span>
+            <h2><i class="fas fa-water"></i> Flood</h2>
+            <div class="modal-body">
+                <h3>What is a Flood?</h3>
+                <p>A flood occurs when water overflows onto normally dry land. It can happen gradually or suddenly (flash flood) and is one of the most common natural disasters.</p>
+                
+                <h3>Causes</h3>
+                <ul>
+                    <li>Heavy rainfall</li>
+                    <li>River overflow</li>
+                    <li>Dam or levee failure</li>
+                    <li>Rapid snowmelt</li>
+                    <li>Coastal storm surge</li>
+                </ul>
+
+                <h3>Warning Signs</h3>
+                <ul>
+                    <li>Heavy continuous rainfall</li>
+                    <li>Rising water levels in rivers/streams</li>
+                    <li>Weather alerts and warnings</li>
+                    <li>Water pooling in unusual places</li>
+                </ul>
+
+                <h3>Safety Measures</h3>
+                <ul>
+                    <li>Move to higher ground immediately</li>
+                    <li>Never walk or drive through floodwater</li>
+                    <li>Avoid contact with floodwater (may be contaminated)</li>
+                    <li>Disconnect electrical appliances</li>
+                    <li>Follow evacuation orders</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cyclone Modal -->
+    <div id="cycloneModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('cycloneModal')">&times;</span>
+            <h2><i class="fas fa-wind"></i> Cyclone/Hurricane</h2>
+            <div class="modal-body">
+                <h3>What is a Cyclone?</h3>
+                <p>A cyclone is a large-scale air mass that rotates around a strong center of low atmospheric pressure. Called hurricanes in the Atlantic and typhoons in the Pacific.</p>
+                
+                <h3>Characteristics</h3>
+                <ul>
+                    <li>Strong rotating winds (74+ mph)</li>
+                    <li>Heavy rainfall</li>
+                    <li>Storm surge in coastal areas</li>
+                    <li>Can last several days</li>
+                </ul>
+
+                <h3>Warning Signs</h3>
+                <ul>
+                    <li>Weather service alerts</li>
+                    <li>Darkening skies</li>
+                    <li>Increasing wind speed</li>
+                    <li>Sudden temperature drop</li>
+                </ul>
+
+                <h3>Safety Actions</h3>
+                <ul>
+                    <li>Secure loose outdoor items</li>
+                    <li>Board up windows</li>
+                    <li>Stock emergency supplies</li>
+                    <li>Evacuate if ordered</li>
+                    <li>Stay indoors in an interior room</li>
+                    <li>Stay away from windows</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fire Modal -->
+    <div id="fireModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('fireModal')">&times;</span>
+            <h2><i class="fas fa-fire"></i> Fire</h2>
+            <div class="modal-body">
+                <h3>What is a Fire Disaster?</h3>
+                <p>An uncontrolled fire that poses danger to life and property. Can occur in buildings, forests, or industrial facilities.</p>
+                
+                <h3>Common Causes</h3>
+                <ul>
+                    <li>Electrical faults</li>
+                    <li>Cooking accidents</li>
+                    <li>Smoking materials</li>
+                    <li>Arson</li>
+                    <li>Natural causes (lightning)</li>
+                </ul>
+
+                <h3>Warning Signs</h3>
+                <ul>
+                    <li>Smell of smoke</li>
+                    <li>Visible flames or smoke</li>
+                    <li>Fire alarm activation</li>
+                    <li>Hot door handles</li>
+                </ul>
+
+                <h3>Emergency Response</h3>
+                <ul>
+                    <li>Activate fire alarm</li>
+                    <li>Evacuate immediately</li>
+                    <li>Stay low (smoke rises)</li>
+                    <li>Feel doors before opening</li>
+                    <li>Use stairs, not elevators</li>
+                    <li>Call emergency services (101)</li>
+                    <li>Never return to burning building</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tsunami Modal -->
+    <div id="tsunamiModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('tsunamiModal')">&times;</span>
+            <h2><i class="fas fa-ship"></i> Tsunami</h2>
+            <div class="modal-body">
+                <h3>What is a Tsunami?</h3>
+                <p>A tsunami is a series of ocean waves with extremely long wavelengths caused by underwater disturbances such as earthquakes, landslides, or volcanic eruptions.</p>
+                
+                <h3>Causes</h3>
+                <ul>
+                    <li>Underwater earthquakes</li>
+                    <li>Submarine landslides</li>
+                    <li>Volcanic eruptions</li>
+                    <li>Meteorite impacts (rare)</li>
+                </ul>
+
+                <h3>Warning Signs</h3>
+                <ul>
+                    <li>Strong earthquake near coast</li>
+                    <li>Sudden ocean recession</li>
+                    <li>Loud roar from ocean</li>
+                    <li>Unusual sea behavior</li>
+                    <li>Official tsunami warnings</li>
+                </ul>
+
+                <h3>Safety Measures</h3>
+                <ul>
+                    <li>Move to high ground immediately</li>
+                    <li>Move at least 2 miles inland</li>
+                    <li>Stay away from beach and harbors</li>
+                    <li>Listen to emergency broadcasts</li>
+                    <li>Wait for all-clear signal</li>
+                    <li>Be aware of multiple waves</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pandemic Modal -->
+    <div id="pandemicModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('pandemicModal')">&times;</span>
+            <h2><i class="fas fa-virus"></i> Pandemic</h2>
+            <div class="modal-body">
+                <h3>What is a Pandemic?</h3>
+                <p>A pandemic is an outbreak of a disease that occurs over a wide geographic area and affects an exceptionally high proportion of the population.</p>
+                
+                <h3>Characteristics</h3>
+                <ul>
+                    <li>Worldwide spread</li>
+                    <li>High infection rates</li>
+                    <li>Novel pathogen (new disease)</li>
+                    <li>Sustained human-to-human transmission</li>
+                </ul>
+
+                <h3>Prevention Measures</h3>
+                <ul>
+                    <li>Frequent handwashing</li>
+                    <li>Use of masks/PPE</li>
+                    <li>Social distancing</li>
+                    <li>Avoid touching face</li>
+                    <li>Stay home when sick</li>
+                    <li>Get vaccinated</li>
+                </ul>
+
+                <h3>Response Actions</h3>
+                <ul>
+                    <li>Follow health authority guidelines</li>
+                    <li>Practice good hygiene</li>
+                    <li>Isolate if infected</li>
+                    <li>Support vulnerable populations</li>
+                    <li>Stay informed from reliable sources</li>
+                    <li>Maintain mental health</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-shield-alt"></i> DPRES</h3>
+                    <p>Disaster Preparedness and Response Education System for Schools and Colleges</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="disaster-types.html">Disaster Types</a></li>
+                        <li><a href="learning-modules.html">Learning Modules</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="emergency-guidelines.html">Emergency Guidelines</a></li>
+                        <li><a href="quizzes.html">Quizzes</a></li>
+                        <li><a href="#">Download Materials</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@dpres.edu</li>
+                        <li><i class="fas fa-phone"></i> +1 (800) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Education Center, City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DPRES - Disaster Preparedness and Response Education System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

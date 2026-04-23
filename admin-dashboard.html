@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Dashboard - Student Progress Tracking">
+    <title>Admin Dashboard - DPRES</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>DPRES</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="admin-dashboard.html" class="active">Admin Dashboard</a></li>
+                <li><a href="certificate-verification.html">Verify Certificate</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-chart-bar"></i> Admin Dashboard</h1>
+            <p>Student Progress & Performance Analytics</p>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard Section -->
+    <section class="admin-dashboard">
+        <div class="container">
+            <div class="dashboard-filters">
+                <div class="search-box">
+                    <input type="text" id="searchStudents" placeholder="Search by student name or email" oninput="applyAdminFilters()">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="filter-options">
+                    <select id="sortBy" onchange="applyAdminFilters()">
+                        <option value="level">Sort by Level (Highest)</option>
+                        <option value="xp">Sort by XP</option>
+                        <option value="name">Sort by Name</option>
+                        <option value="cert-latest">Sort by Certificate Date (Latest)</option>
+                        <option value="cert-oldest">Sort by Certificate Date (Oldest)</option>
+                    </select>
+                </div>
+                <div class="filter-options">
+                    <select id="certificateFilter" onchange="applyAdminFilters()">
+                        <option value="all">All Students</option>
+                        <option value="certified">Certified Only</option>
+                        <option value="not-certified">Not Certified</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Students Progress Table -->
+            <div class="students-table-container">
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Progress Bar</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <tr class="empty-state">
+                            <td colspan="3">
+                                <i class="fas fa-inbox"></i>
+                                <p>No students found</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="students-table-container certified-table-wrap">
+                <div class="certified-header">
+                    <h3><i class="fas fa-certificate"></i> Certified Students</h3>
+                    <span class="certified-count" id="certifiedCount">0 certified</span>
+                </div>
+                <table class="students-table certified-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Certificate ID</th>
+                            <th>Verification Code</th>
+                            <th>Issued Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="certifiedStudentsBody">
+                        <tr class="empty-state">
+                            <td colspan="5">
+                                <i class="fas fa-award"></i>
+                                <p>No certificates issued yet</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <div id="studentDetailModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-graduate"></i> Student Details</h2>
+                <button class="modal-close" onclick="closeStudentDetailsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="studentDetailContent"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-shield-alt"></i> DPRES</h3>
+                    <p>Disaster Preparedness and Response Education System</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                        <li><a href="certificate-verification.html">Verify Certificate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@dpres.edu</li>
+                        <li><i class="fas fa-phone"></i> +1 (800) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Education Center, City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DPRES - Disaster Preparedness and Response Education System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        let adminStudentsCache = [];
+
+        // Initialize admin dashboard on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            initFirebaseAuth();
+            checkAuth();
+            
+            // Verify admin access
+            const user = getCurrentUser();
+            if (!user.isAuthenticated || user.userRole !== 'admin') {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Add navbar info
+            addUserInfoToNavbar();
+
+            loadStudentsData();
+        });
+
+        function loadStudentsData() {
+            adminStudentsCache = getAllStudentsProgress();
+            applyAdminFilters();
+        }
+
+        function applyAdminFilters() {
+            const searchValue = (document.getElementById('searchStudents').value || '').trim().toLowerCase();
+            const sortBy = document.getElementById('sortBy').value;
+            const certificateFilter = document.getElementById('certificateFilter').value;
+
+            let filtered = adminStudentsCache.filter((student) => {
+                const name = String(student.username || '').toLowerCase();
+                const email = String(student.email || '').toLowerCase();
+                return name.includes(searchValue) || email.includes(searchValue);
+            });
+
+            if (certificateFilter === 'certified') {
+                filtered = filtered.filter((student) => !!student.certificateId);
+            } else if (certificateFilter === 'not-certified') {
+                filtered = filtered.filter((student) => !student.certificateId);
+            }
+
+            if (sortBy === 'level') {
+                filtered = filtered.sort((a, b) => b.level - a.level);
+            } else if (sortBy === 'xp') {
+                filtered = filtered.sort((a, b) => b.xp - a.xp);
+            } else if (sortBy === 'name') {
+                filtered = filtered.sort((a, b) => a.username.localeCompare(b.username));
+            } else if (sortBy === 'cert-latest') {
+                filtered = filtered.sort((a, b) => {
+                    const aDate = a.certificateIssuedAt ? new Date(a.certificateIssuedAt).getTime() : 0;
+                    const bDate = b.certificateIssuedAt ? new Date(b.certificateIssuedAt).getTime() : 0;
+                    return bDate - aDate;
+                });
+            } else if (sortBy === 'cert-oldest') {
+                filtered = filtered.sort((a, b) => {
+                    const aDate = a.certificateIssuedAt ? new Date(a.certificateIssuedAt).getTime() : Number.MAX_SAFE_INTEGER;
+                    const bDate = b.certificateIssuedAt ? new Date(b.certificateIssuedAt).getTime() : Number.MAX_SAFE_INTEGER;
+                    return aDate - bDate;
+                });
+            }
+
+            displayStudents(filtered);
+            renderCertifiedStudents(filtered);
+        }
+
+        function renderCertifiedStudents(students) {
+            const tbody = document.getElementById('certifiedStudentsBody');
+            const countTag = document.getElementById('certifiedCount');
+            if (!tbody || !countTag) {
+                return;
+            }
+
+            const certified = (students || []).filter((student) => {
+                return !!student.certificateId;
+            });
+
+            countTag.textContent = `${certified.length} certified`;
+
+            if (certified.length === 0) {
+                tbody.innerHTML = `
+                    <tr class="empty-state">
+                        <td colspan="5">
+                            <i class="fas fa-award"></i>
+                            <p>No certificates issued yet</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = certified.map((student) => {
+                const avatar = student.profilePhoto
+                    ? `<img src="${student.profilePhoto}" alt="${student.username}" class="student-avatar-img">`
+                    : `<span class="student-avatar-initial">${(student.username || 'U').trim().charAt(0).toUpperCase()}</span>`;
+                const issuedDate = student.certificateIssuedAt
+                    ? new Date(student.certificateIssuedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+                    : '-';
+
+                return `
+                    <tr>
+                        <td class="student-name">
+                            <div class="student-avatar">${avatar}</div>
+                            <span>${student.username}</span>
+                        </td>
+                        <td><span class="cert-id-pill">${student.certificateId || '-'}</span></td>
+                        <td><span class="cert-code-pill">${student.certificateCode || '-'}</span></td>
+                        <td>${issuedDate}</td>
+                        <td>
+                            <button class="action-btn action-btn-sm" onclick="copyText('${student.certificateCode || ''}')">
+                                <i class="fas fa-copy"></i> Copy Code
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function copyText(value) {
+            const text = String(value || '').trim();
+            if (!text) {
+                alert('No value available to copy.');
+                return;
+            }
+
+            try {
+                await navigator.clipboard.writeText(text);
+                alert('Copied to clipboard.');
+            } catch (error) {
+                const tempInput = document.createElement('input');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                tempInput.remove();
+                alert('Copied.');
+            }
+        }
+
+        function displayStudents(students) {
+            const tbody = document.getElementById('studentsTableBody');
+            
+            if (students.length === 0) {
+                tbody.innerHTML = `
+                    <tr class="empty-state">
+                        <td colspan="3">
+                            <i class="fas fa-inbox"></i>
+                            <p>No students found</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = students.map(student => {
+                const xpPercentage = (student.xp / student.xpToNextLevel * 100).toFixed(0);
+                const photoMarkup = student.profilePhoto
+                    ? `<img src="${student.profilePhoto}" alt="${student.username}" class="student-avatar-img">`
+                    : `<span class="student-avatar-initial">${(student.username || 'U').trim().charAt(0).toUpperCase()}</span>`;
+                return `
+                    <tr>
+                        <td class="student-name">
+                            <div class="student-avatar">
+                                ${photoMarkup}
+                            </div>
+                            <span>${student.username}</span>
+                        </td>
+                        <td>
+                            <div class="xp-bar">
+                                <div class="xp-progress" style="width: ${xpPercentage}%"></div>
+                            </div>
+                            <small>Level ${student.level} | ${student.xp}/${student.xpToNextLevel}</small>
+                        </td>
+                        <td>
+                            <button class="action-btn" onclick="viewStudentDetails('${student.email}')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function viewStudentDetails(email) {
+            const student = adminStudentsCache.find((entry) => entry.email === email);
+            if (!student) {
+                return;
+            }
+
+            const progress = getStudentProgress(email);
+            const safeProgress = progress || {
+                level: student.level || 1,
+                xp: student.xp || 0,
+                xpToNextLevel: student.xpToNextLevel || 100,
+                completedModules: student.completedModules || [],
+                totalQuizzesAttempted: student.totalQuizzesAttempted || 0,
+                averageScore: student.averageScore || 0,
+                currentStreak: student.currentStreak || 0
+            };
+
+            const xpPercentage = Math.min(100, ((safeProgress.xp / safeProgress.xpToNextLevel) * 100)).toFixed(0);
+            const avatar = student.profilePhoto
+                ? `<img src="${student.profilePhoto}" alt="${student.username}" class="student-avatar-img">`
+                : `<span class="student-avatar-initial">${(student.username || 'U').trim().charAt(0).toUpperCase()}</span>`;
+
+            const content = document.getElementById('studentDetailContent');
+            content.innerHTML = `
+                <div class="student-detail-grid">
+                    <div class="detail-section full-width">
+                        <h3>Profile</h3>
+                        <div class="student-name">
+                            <div class="student-avatar">${avatar}</div>
+                            <div>
+                                <div class="detail-value">${student.username}</div>
+                                <label>${student.email}</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Progress Overview</h3>
+                        <div class="detail-item">
+                            <label>Current Level</label>
+                            <div class="detail-value">${safeProgress.level}</div>
+                        </div>
+                        <div class="detail-item">
+                            <label>XP Progress</label>
+                            <div class="detail-value">${safeProgress.xp} / ${safeProgress.xpToNextLevel}</div>
+                            <div class="xp-bar-large">
+                                <div class="xp-progress" style="width: ${xpPercentage}%"></div>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <label>Current Streak</label>
+                            <div class="detail-value">${safeProgress.currentStreak}</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Quiz Stats</h3>
+                        <div class="detail-item">
+                            <label>Quizzes Attempted</label>
+                            <div class="detail-value">${safeProgress.totalQuizzesAttempted}</div>
+                        </div>
+                        <div class="detail-item">
+                            <label>Average Score</label>
+                            <div class="detail-value">${Number(safeProgress.averageScore || 0).toFixed(1)}%</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section full-width">
+                        <h3>Completed Modules (${(safeProgress.completedModules || []).length})</h3>
+                        <div class="modules-list">
+                            ${(safeProgress.completedModules || []).length
+                                ? safeProgress.completedModules.map((moduleName) => `<div class="module-item"><i class="fas fa-check-circle"></i> ${moduleName}</div>`).join('')
+                                : '<p class="no-modules">No modules completed yet.</p>'}
+                        </div>
+                    </div>
+
+                    <div class="detail-section full-width">
+                        <h3>Certificate Status</h3>
+                        <div class="detail-item">
+                            <label>Completion Certificate</label>
+                            <div class="detail-value" style="font-size:1rem; color:${safeProgress.certificateId ? '#16a34a' : '#64748b'};">
+                                ${safeProgress.certificateId ? 'Issued' : 'Not Issued'}
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <label>Certificate ID</label>
+                            <div class="detail-value" style="font-size:1rem;">${safeProgress.certificateId || '-'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <label>Verification Code</label>
+                            <div class="detail-value" style="font-size:1rem;">${safeProgress.certificateCode || '-'}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('studentDetailModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeStudentDetailsModal() {
+            const modal = document.getElementById('studentDetailModal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('studentDetailModal');
+            if (event.target === modal) {
+                closeStudentDetailsModal();
+            }
+        };
+    </script>
+</body>
+</html>

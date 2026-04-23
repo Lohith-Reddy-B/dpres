@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "C:\Users\lohit\OneDrive\Desktop\shreyas\ai-service\api\app.py", line 8, in <module>
+    from flask import Flask, request, jsonify
+ModuleNotFoundError: No module named 'flask'

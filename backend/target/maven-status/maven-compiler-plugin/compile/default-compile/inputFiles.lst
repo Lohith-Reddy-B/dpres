@@ -1,0 +1,12 @@
+C:\Users\lohit\OneDrive\Desktop\shreyas\backend\src\main\java\com\dpres\repository\UserRepository.java
+C:\Users\lohit\OneDrive\Desktop\shreyas\backend\src\main\java\com\dpres\dto\LoginRequest.java
+C:\Users\lohit\OneDrive\Desktop\shreyas\backend\src\main\java\com\dpres\security\CustomUserDetailsService.java
+C:\Users\lohit\OneDrive\Desktop\shreyas\backend\src\main\java\com\dpres\model\User.java
+C:\Users\lohit\OneDrive\Desktop\shreyas\backend\src\main\java\com\dpres\security\JwtTokenProvider.java
+C:\Users\lohit\OneDrive\Desktop\shreyas\backend\src\main\java\com\dpres\dto\AuthResponse.java
+C:\Users\lohit\OneDrive\Desktop\shreyas\backend\src\main\java\com\dpres\dto\RegisterRequest.java
+C:\Users\lohit\OneDrive\Desktop\shreyas\backend\src\main\java\com\dpres\service\AuthService.java
+C:\Users\lohit\OneDrive\Desktop\shreyas\backend\src\main\java\com\dpres\config\SecurityConfig.java
+C:\Users\lohit\OneDrive\Desktop\shreyas\backend\src\main\java\com\dpres\DpresApplication.java
+C:\Users\lohit\OneDrive\Desktop\shreyas\backend\src\main\java\com\dpres\security\JwtAuthenticationFilter.java
+C:\Users\lohit\OneDrive\Desktop\shreyas\backend\src\main\java\com\dpres\controller\AuthController.java

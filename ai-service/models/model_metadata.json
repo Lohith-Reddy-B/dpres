@@ -1,0 +1,18 @@
+{
+    "model_version": "1.0",
+    "trained_date": "2026-04-06T06:28:14.897369",
+    "accuracy": 0.85,
+    "features": [
+        "rainfall",
+        "temperature",
+        "humidity",
+        "wind_speed",
+        "water_level"
+    ],
+    "risk_levels": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+    ],
+    "num_samples": 1000
+}

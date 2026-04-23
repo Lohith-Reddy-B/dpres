@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Test your disaster preparedness knowledge">
+    <title>Quizzes & Assessments - DPRES</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>DPRES</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="disaster-types.html">Disaster Types</a></li>
+                <li><a href="learning-modules.html">Learning Modules</a></li>
+                <li><a href="emergency-guidelines.html">Emergency Guidelines</a></li>
+                <li><a href="quizzes.html" class="active">Quizzes & Assessments</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Quizzes & Assessments</h1>
+            <p>Test your disaster preparedness knowledge</p>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="quiz-section">
+        <div class="container">
+            <!-- Quiz Instructions -->
+            <div id="quizInstructions" class="quiz-instructions">
+                <div class="instructions-card">
+                    <i class="fas fa-info-circle"></i>
+                    <h2>Quiz Instructions</h2>
+                    <p class="quiz-level-note">Complete each level quiz with at least 70% to unlock the next level and earn a badge.</p>
+                    <div class="level-challenge-grid" id="levelChallengeGrid">
+                        <button type="button" class="level-quiz-btn" data-level="1" onclick="selectQuizLevel(1)">
+                            <i class="fas fa-play-circle"></i> Level 1 Quiz
+                        </button>
+                        <button type="button" class="level-quiz-btn" data-level="2" onclick="selectQuizLevel(2)">
+                            <i class="fas fa-lock"></i> Level 2 Locked
+                        </button>
+                        <button type="button" class="level-quiz-btn" data-level="3" onclick="selectQuizLevel(3)">
+                            <i class="fas fa-lock"></i> Level 3 Locked
+                        </button>
+                        <button type="button" class="level-quiz-btn" data-level="4" onclick="selectQuizLevel(4)">
+                            <i class="fas fa-lock"></i> Level 4 Locked
+                        </button>
+                        <button type="button" class="level-quiz-btn" data-level="5" onclick="selectQuizLevel(5)">
+                            <i class="fas fa-lock"></i> Level 5 Locked
+                        </button>
+                        <button type="button" class="level-quiz-btn" data-level="6" onclick="selectQuizLevel(6)">
+                            <i class="fas fa-lock"></i> Level 6 Locked
+                        </button>
+                    </div>
+                    <p class="selected-level-summary" id="selectedLevelSummary">Selected: Level 1 Challenge</p>
+                    <ul>
+                        <li>Each level quiz contains 5 multiple-choice questions</li>
+                        <li>Each question has only one correct answer</li>
+                        <li>Select your answer and click "Next" to proceed</li>
+                        <li>You can review your score and unlocked badge at the end</li>
+                        <li>Try to answer all questions without looking at the learning materials</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+                </div>
+            </div>
+
+            <!-- Quiz Container -->
+            <div id="quizContainer" class="quiz-container" style="display: none;">
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span id="questionCounter">Question 1 of 10</span>
+                </div>
+
+                <div class="quiz-card">
+                    <h3 id="questionText">Question will appear here</h3>
+                    <div id="optionsContainer" class="options-container">
+                        <!-- Options will be dynamically inserted -->
+                    </div>
+                    <div class="quiz-navigation">
+                        <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" style="display: none;">Previous</button>
+                        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Container -->
+            <div id="resultsContainer" class="results-container" style="display: none;">
+                <div class="results-card">
+                    <div class="results-icon" id="resultsIcon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h2>Quiz Completed!</h2>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span id="scorePercentage">0%</span>
+                        </div>
+                        <p id="scoreText">You scored 0 out of 10</p>
+                    </div>
+                    <div class="performance-message" id="performanceMessage">
+                        <!-- Performance message will be inserted here -->
+                    </div>
+                    <p class="level-result-meta" id="levelResultMeta"></p>
+                    <div class="results-actions">
+                        <button class="btn btn-primary" onclick="restartQuiz()">Retake Quiz</button>
+                        <a href="learning-modules.html" class="btn btn-secondary">Review Learning Modules</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-shield-alt"></i> DPRES</h3>
+                    <p>Disaster Preparedness and Response Education System for Schools and Colleges</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="disaster-types.html">Disaster Types</a></li>
+                        <li><a href="learning-modules.html">Learning Modules</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="emergency-guidelines.html">Emergency Guidelines</a></li>
+                        <li><a href="quizzes.html">Quizzes</a></li>
+                        <li><a href="#">Download Materials</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@dpres.edu</li>
+                        <li><i class="fas fa-phone"></i> +1 (800) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Education Center, City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DPRES - Disaster Preparedness and Response Education System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

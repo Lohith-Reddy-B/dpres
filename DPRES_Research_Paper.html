@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPRES Research Paper</title>
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            line-height: 1.5;
+            color: #111;
+            margin: 0;
+            padding: 0;
+            background: #fff;
+        }
+        .page {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 36px 44px;
+        }
+        h1 {
+            font-size: 24px;
+            margin: 0 0 8px 0;
+            text-align: center;
+        }
+        h2 {
+            font-size: 18px;
+            margin: 20px 0 8px 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 4px;
+        }
+        h3 {
+            font-size: 16px;
+            margin: 14px 0 6px 0;
+        }
+        p {
+            margin: 8px 0;
+            text-align: justify;
+        }
+        .meta {
+            text-align: center;
+            margin-bottom: 14px;
+            font-size: 13px;
+            color: #333;
+        }
+        ul, ol {
+            margin: 6px 0 10px 24px;
+        }
+        li {
+            margin: 3px 0;
+        }
+        .keywords {
+            margin-top: 4px;
+            font-size: 14px;
+        }
+        .small {
+            font-size: 13px;
+            color: #333;
+        }
+        @media print {
+            .page {
+                max-width: none;
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <h1>Disaster Preparedness and Response Education System (DPRES): A Role-Based Gamified Web Platform for Structured Emergency Readiness Training</h1>
+        <div class="meta">Prepared Research Draft | April 2026</div>
+
+        <p class="keywords"><strong>Keywords:</strong> Disaster preparedness, web-based learning, gamification, role-based access control, emergency education, certificate verification, digital training systems</p>
+
+        <h2>Abstract</h2>
+        <p>This paper presents DPRES, a web-based Disaster Preparedness and Response Education System developed to improve learner engagement, operational readiness, and measurable emergency competency. The platform integrates role-based authentication, sequential six-level learning modules, local video-supported instruction, level-wise quizzes, progression gating, badge tracking, and post-completion certificate issuance with verification metadata. A student-focused pathway enforces “learn, watch, assess, advance” pedagogy, while an administrator dashboard supports student monitoring, progress filtering, and certificate oversight. An emergency-access mode enables immediate guideline access without standard login flow, improving usability during urgent scenarios. The implementation demonstrates that a lightweight web architecture can effectively combine instructional structure, governance, and user experience design to support practical preparedness education at school or institutional scale.</p>
+
+        <h2>I. Introduction</h2>
+        <p>Disaster education programs often face low continuity, weak accountability, and limited learner motivation when delivered as static content. Traditional awareness models are generally informational rather than competency-driven, making it difficult to verify whether learners can apply knowledge under operational pressure. To address these limitations, DPRES was designed as an interactive platform that combines progression logic, multimedia reinforcement, and role-aware system governance. The core objective is to move from passive reading to structured readiness acquisition through incremental level completion and assessment checkpoints.</p>
+
+        <h2>II. Problem Statement</h2>
+        <p>Existing preparedness learning workflows commonly exhibit the following issues:</p>
+        <ol>
+            <li>Fragmented educational content without sequenced competency pathways.</li>
+            <li>Inconsistent learner tracking and weak progress transparency.</li>
+            <li>Insufficient practical reinforcement through applied media and evaluation.</li>
+            <li>Minimal credentialing trust after course completion.</li>
+            <li>Poor emergency-first usability in urgent access scenarios.</li>
+        </ol>
+
+        <h2>III. System Objectives</h2>
+        <ol>
+            <li>Deliver structured multi-level disaster learning with clear progression criteria.</li>
+            <li>Improve engagement through gamified progression and milestone signaling.</li>
+            <li>Enable administrative visibility into readiness status and learner outcomes.</li>
+            <li>Issue verifiable completion credentials after full pathway achievement.</li>
+            <li>Preserve urgent accessibility through dedicated emergency mode.</li>
+        </ol>
+
+        <h2>IV. System Architecture and Design</h2>
+        <p>The system uses a modular web architecture with client-driven interaction orchestration and role-aware access logic.</p>
+        <ol>
+            <li><strong>Role layer:</strong> Student, Admin, and Emergency user flows with distinct privileges.</li>
+            <li><strong>Learning engine:</strong> Six-level pathway with mandatory sequence controls.</li>
+            <li><strong>Content delivery:</strong> Instructional text plus embedded local/offline video for reliability.</li>
+            <li><strong>Assessment layer:</strong> Level-specific quizzes used as progression gates.</li>
+            <li><strong>Credential layer:</strong> Automated certificate generation with ID/code metadata.</li>
+            <li><strong>Admin analytics layer:</strong> Searchable student performance and certification visibility.</li>
+        </ol>
+
+        <h2>V. Methodology</h2>
+        <p>An iterative, user-centered implementation strategy was followed:</p>
+        <ol>
+            <li>Baseline build for authentication, module interaction, and dashboard routes.</li>
+            <li>Progressive enhancement of level-based logic and quiz gating.</li>
+            <li>Media reliability stabilization by adopting local video sources.</li>
+            <li>Role policy hardening for admin-only and emergency-only route behavior.</li>
+            <li>Credential workflow integration using completion-state checks and verification fields.</li>
+            <li>UX refinement focused on realistic, premium, and responsive interface quality.</li>
+        </ol>
+
+        <h2>VI. Core Functional Modules</h2>
+        <h3>A. Role-Based Authentication and Access Control</h3>
+        <p>The platform enforces role-specific navigation and feature visibility. Student operations are isolated from admin analytics, and emergency access bypasses standard user flow to prioritize critical guidance.</p>
+
+        <h3>B. Six-Level Learning Pipeline</h3>
+        <p>Each level follows a consistent pattern: instructional reading, guided video, quiz validation, and unlock transition. This sequence ensures progression reflects competency rather than page traversal.</p>
+
+        <h3>C. Progress and Gamification Model</h3>
+        <p>Learner progress is represented through completed modules, level state, score outcomes, and badge milestones. The model supports motivation while maintaining instructional discipline.</p>
+
+        <h3>D. Certificate Issuance and Verification</h3>
+        <p>After completion of all required levels and assessment conditions, the system issues a named certificate. Verification metadata (certificate ID and verification code) supports authenticity and administrative auditability.</p>
+
+        <h3>E. Administrative Monitoring</h3>
+        <p>Admins can inspect student profiles, filter progress states, review certification status, and access detailed learner snapshots for tracking and supervision.</p>
+
+        <h2>VII. Implementation Stack</h2>
+        <ol>
+            <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript (vanilla).</li>
+            <li><strong>Client persistence:</strong> Session/local storage for user and progress state.</li>
+            <li><strong>Optional backend track:</strong> Java Spring Boot service scaffold.</li>
+            <li><strong>Optional AI track:</strong> Python API/model service scaffold.</li>
+            <li><strong>Media delivery:</strong> Local MP4 assets for stable in-platform playback.</li>
+        </ol>
+
+        <h2>VIII. Results and Observations</h2>
+        <p>The implemented system demonstrates measurable improvements in training workflow quality:</p>
+        <ol>
+            <li>Better continuity due to level gating and explicit completion paths.</li>
+            <li>Higher operational clarity from role-isolated interfaces.</li>
+            <li>Improved trust via verifiable completion certificates.</li>
+            <li>Stronger emergency usability through direct emergency access mode.</li>
+            <li>Enhanced engagement from realistic and professional UI experience.</li>
+        </ol>
+
+        <h2>IX. Limitations</h2>
+        <ol>
+            <li>Primary persistence is client-centric, which constrains institutional scalability.</li>
+            <li>Optional backend/AI components require environment readiness and dependency setup.</li>
+            <li>Analytics depth is moderate and can be extended for longitudinal impact studies.</li>
+        </ol>
+
+        <h2>X. Future Work</h2>
+        <ol>
+            <li>Full server-side persistence and centralized authorization controls.</li>
+            <li>Cohort-level analytics, readiness scoring, and predictive risk profiling.</li>
+            <li>Adaptive learning paths based on quiz and engagement patterns.</li>
+            <li>QR-based certificate verification endpoint integration.</li>
+            <li>Multi-language and region-specific disaster curriculum support.</li>
+        </ol>
+
+        <h2>XI. Conclusion</h2>
+        <p>DPRES establishes a practical framework for modern disaster preparedness education by combining structured pedagogy, role-governed operations, and credible completion mechanisms in one web platform. The system demonstrates that a thoughtfully designed, progression-driven training interface can support both learner competency development and administrative oversight. It provides a strong foundation for future deployment, institutional research, and scalable emergency education initiatives.</p>
+
+        <p class="small"><strong>Note:</strong> Add citations and references according to your target journal or conference format (IEEE/APA/ACM).</p>
+    </div>
+</body>
+</html>
